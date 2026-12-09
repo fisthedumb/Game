@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xưởng Hoạt Họa — Đấu trường</title>
-<meta name="claude:search" content="Xưởng hoạt họa pixel art: bốn nhân vật Kiếm sĩ, Orc rìu, Quỷ đỏ, Huyết quái phóng to ×2 có thêm chi tiết; đấu trường thử đòn với vệt chém, tia va chạm, mũi tên bay, khựng khung, rung màn, thanh máu, số sát thương, gục ngã và hồi sinh; bàn xem từng khung, tấm sprite tải về.">
+<meta name="claude:search" content="Xưởng hoạt họa pixel art: bốn nhân vật Kiếm sĩ, Orc rìu, Quỷ đỏ, Huyết quái phóng to ×2, giữ nguyên điểm ảnh gốc; đấu trường thử đòn với vệt chém, tia va chạm, mũi tên bay, khựng khung, rung màn, thanh máu, số sát thương, gục ngã và hồi sinh; bàn xem từng khung, tấm sprite tải về.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
@@ -65,7 +65,7 @@ kbd{font:14px VT323,monospace;padding:0 4px;border:1px solid var(--line);border-
 <body>
 <header class="top">
   <h1>Xưởng Hoạt Họa</h1>
-  <p id="sub">Nhân vật phóng ×2, thêm khối sáng tối và vệt chém mới</p>
+  <p id="sub">Nhân vật gốc phóng ×2, giữ nguyên từng điểm ảnh</p>
   <a href="index.html">Về sân đấu</a>
 </header>
 <main>
@@ -115,7 +115,7 @@ kbd{font:14px VT323,monospace;padding:0 4px;border:1px solid var(--line);border-
 
   <section class="panel" aria-labelledby="h-sheet">
     <h2 id="h-sheet">Tấm sprite</h2>
-    <p class="note">Mỗi hàng là một trạng thái. Lớp thân và lớp vệt chém ghép chung. Bản tách lớp (shadow, body, fx), có tag và slice "goc" mang điểm neo, nằm ở <code>remaster/&lt;tên&gt;.aseprite</code>. Mở thẳng bằng Aseprite để sửa tay tiếp.</p>
+    <p class="note">Mỗi hàng là một trạng thái. Lớp thân và lớp vệt chém ghép chung. Bản ×2 tách lớp (shadow, body, fx), có tag và slice "goc" mang điểm neo, nằm ở <code>remaster/&lt;tên&gt;.aseprite</code>. Mở thẳng bằng Aseprite để chỉnh tay chi tiết.</p>
     <p class="note">Hiệu ứng va chạm, mũi tên, bụi, hồi sinh lấy từ PVFX Foundry 1.3 (CC0, bậc "strict").</p>
     <div class="bar" style="margin:0 0 10px"><button id="dlPng">Tải tấm sprite PNG</button></div>
     <div class="sheet"><canvas id="sheet" role="img" aria-label="Tấm sprite đầy đủ của nhân vật đang chọn"></canvas></div>
@@ -459,7 +459,7 @@ $('dlPng').onclick = () => sheetC.toBlob(b => { const a = document.createElement
 // ---- chạy
 (async () => {
   await Promise.all(Object.values(CHARS).map(prepare));
-  $('sub').textContent = `${NAMES.length} nhân vật · phóng ×2, thêm khối sáng tối và vệt chém mới · ${Object.values(CHARS).reduce((a, C) => a + Object.values(C.tags).reduce((b, d) => b + d.ms.length, 0), 0)} khung`;
+  $('sub').textContent = `${NAMES.length} nhân vật · nhân vật gốc phóng ×2 · ${Object.values(CHARS).reduce((a, C) => a + Object.values(C.tags).reduce((b, d) => b + d.ms.length, 0), 0)} khung`;
   setFighter(0, F[0].n); setFighter(1, F[1].n); pickChar(V.n);
   let last = performance.now();
   (function loop(now) {

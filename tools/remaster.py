@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remaster sprite pixel art: phóng ×2 giữ nét (EPX), mài viền về 1px, thêm khối sáng tối, làm lại vệt chém.
+"""Phóng ×2 sprite pixel art, giữ nguyên từng điểm ảnh gốc (không vẽ lại), và chỉnh nhịp đòn: lấy đà lâu, ra đòn nhanh.
 
     python3 tools/remaster.py <thư mục ra> <a.aseprite> [b.aseprite ...]
 
@@ -75,102 +75,8 @@ def write_ase(path, W, H, names, frames, tags, pivot):
     head = u32(len(body) + 128) + u16(0xA5E0) + u16(len(frames)) + u16(W) + u16(H) + u16(32) + u32(1) + u16(100) + u32(0) * 2 + bytes(4) + u16(0) + b'\x01\x01' + i16(0) * 2 + u16(16) * 2 + bytes(84)
     open(path, 'wb').write(head + body)
 
-# ── màu: tối/sáng theo OKLab, bóng ngả tím lạnh, sáng ngả vàng ấm ──
-def oklab(c):
-    r, g, b = [((v / 255) ** 2.2) for v in c[:3]]
-    l, m, s = [(x) ** (1 / 3) for x in (0.4122 * r + 0.5363 * g + 0.0514 * b, 0.2119 * r + 0.6807 * g + 0.1074 * b, 0.0883 * r + 0.2817 * g + 0.6300 * b)]
-    return 0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s
-def rgb(L, a, b):
-    l, m, s = [(x) ** 3 for x in (L + 0.3963 * a + 0.2158 * b, L - 0.1056 * a - 0.0639 * b, L - 0.0895 * a - 1.2915 * b)]
-    v = (4.0767 * l - 3.3077 * m + 0.2310 * s, -1.2684 * l + 2.6098 * m - 0.3413 * s, -0.0042 * l - 0.7034 * m + 1.7076 * s)
-    return tuple(int(round(255 * min(1, max(0, x)) ** (1 / 2.2))) for x in v)
-TONE = {}
-def tone(c, k):  # k: +1 sáng, -1 tối
-    key = (c, k)
-    if key not in TONE:
-        L, a, b = oklab(c)
-        TONE[key] = rgb(min(0.97, L + 0.075), a * 0.9 + 0.004, b * 0.9 + 0.018) if k > 0 else rgb(max(0.05, L - 0.07), a + 0.008, b - 0.022)
-    return TONE[key]
-
-# ── xử lý ảnh trên mảng uint32 (mỗi điểm ảnh một số) ──
-u32 = lambda a: np.ascontiguousarray(a).view(np.uint32)[..., 0]
-rgba = lambda c: c.view(np.uint8).reshape(c.shape + (4,))
-def nb(m, dy, dx, fill=0):  # nb(m,dy,dx)[y,x] = m[y+dy, x+dx]
-    p = np.pad(m, 1, constant_values=fill); h, w = m.shape
-    return p[1 + dy:1 + dy + h, 1 + dx:1 + dx + w]
-D4 = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-
-def epx(c):  # Scale2x: phóng ×2, giữ bảng màu, làm tròn đường chéo
-    A, B, C, D = nb(c, -1, 0), nb(c, 0, 1), nb(c, 0, -1), nb(c, 1, 0)
-    o = np.empty((c.shape[0] * 2, c.shape[1] * 2), np.uint32)
-    o[0::2, 0::2] = np.where((C == A) & (C != D) & (A != B), A, c)
-    o[0::2, 1::2] = np.where((A == B) & (A != C) & (B != D), B, c)
-    o[1::2, 0::2] = np.where((D == C) & (D != B) & (C != A), C, c)
-    o[1::2, 1::2] = np.where((B == D) & (B != A) & (D != C), D, c)
-    return o
-
-def is_line(c):  # nét viền: gần đen tuyền
-    v = rgba(c); return (v[..., 3] > 0) & (v[..., :3].max(-1) < 24)
-
-def thin(c):  # viền dày 2px sau khi phóng → 1px: viền ngoài giữ mép sát nền trong suốt, nét trong giữ phía dưới/phải
-    T, K = rgba(c)[..., 3] == 0, is_line(c)
-    inn = ~T & ~K
-    outer = K & np.any([nb(T, dy, dx, 1) for dy, dx in D4], 0)
-    res, done = c.copy(), np.zeros_like(K)
-    for dy, dx in D4:
-        m = K & ~outer & ~done & nb(outer, dy, dx) & nb(inn, -dy, -dx)
-        res[m] = nb(c, -dy, -dx)[m]; done |= m
-    for dy, dx in [(-1, 0), (0, -1)]:
-        m = K & ~outer & ~done & nb(inn, dy, dx) & nb(K, -dy, -dx)
-        res[m] = nb(c, dy, dx)[m]; done |= m
-    return res
-
-def shade(c):
-    """Thêm chi tiết ở độ phân giải mới, giữ nguyên tông gốc của từng mảng:
-    - viền sáng 1px ở mép trên-trái mỗi mảng màu (ánh sáng từ trên-trái), tối 1px ở mép dưới-phải;
-    - thép (xám, sáng) bắt điểm lấp lánh ở góc trên-trái;
-    - nét trong giữa hai bộ phận lấy màu tối của chính bộ phận (selout) thay vì đen tuyền."""
-    v = rgba(c); T, K = v[..., 3] == 0, is_line(c); H, W = c.shape
-    lab = {int(col): np.array(oklab(tuple(int(t) for t in np.array([col], np.uint32).view(np.uint8)))) for col in np.unique(c[~T & ~K])}
-    fill = ~T & ~K
-    hard = lambda dy, dx: nb(T | K, dy, dx, 1)                      # láng giềng là viền/nền
-    top, left, bot, right = hard(-1, 0), hard(0, -1), hard(1, 0), hard(0, 1)
-    out = v.copy()
-    for y, x in zip(*np.nonzero(fill)):
-        col = int(c[y, x]); L, a, b = lab[col]
-        if L < 0.22: continue
-        if (top[y, x] or left[y, x]) and not (bot[y, x] or right[y, x]):
-            steel = np.hypot(a, b) < 0.05 and L > 0.6
-            out[y, x, :3] = (246, 251, 255) if steel and top[y, x] and left[y, x] else rgb(min(0.97, L + 0.11), a * 0.85 + 0.004, b * 0.85 + 0.02)
-        elif (bot[y, x] or right[y, x]) and not (top[y, x] or left[y, x]):
-            out[y, x, :3] = rgb(max(0.08, L - 0.1), a + 0.01, b - 0.03)
-    inner = K & ~np.any([nb(T, dy, dx, 1) for dy, dx in D4], 0)
-    for y, x in zip(*np.nonzero(inner)):
-        for dy, dx in [(-1, 0), (0, -1), (1, 0), (0, 1)]:
-            yy, xx = y + dy, x + dx
-            if 0 <= yy < H and 0 <= xx < W and fill[yy, xx] and lab[int(c[yy, xx])][0] > 0.35:
-                out[y, x, :3] = rgb(*(lab[int(c[yy, xx])] * [0.45, 1.1, 1.1] + [0, 0.01, -0.03])); break
-    return u32(out)
-
-# màu vệt chém theo nhân vật: (mép, giữa, lõi, quầng mờ); mặc định thép xanh băng
-FX_TINT = {'default': ((92, 156, 230), (196, 236, 255), (255, 255, 250), (120, 190, 255)),
-           'Demon_A': ((206, 70, 30), (255, 190, 90), (255, 248, 214), (255, 130, 50)),
-           'Blood Monster_A': ((150, 22, 52), (255, 116, 138), (255, 236, 240), (220, 40, 80))}
-def fx_pass(c, tint):  # vệt chém nhiều tông: lõi sáng → giữa → mép đậm, ngoài cùng quầng sáng mờ
-    v = rgba(c).copy(); T = v[..., 3] == 0
-    ring = lambda m: m & np.any([nb(~m, dy, dx, 1) for dy, dx in D4], 0)
-    e0 = ring(~T); e1 = ring(~T & ~e0)
-    glow = T & np.any([nb(~T, dy, dx) for dy, dx in D4 + [(-1, -1), (-1, 1), (1, -1), (1, 1)]], 0)
-    edge, mid, core, halo = tint
-    v[~T] = core + (255,); v[e1] = mid + (255,); v[e0] = edge + (255,); v[glow] = halo + (90,)
-    return u32(v)
-
-def remaster(img, tint):
-    out = {}
-    for n, a in img.items():
-        c = epx(u32(np.where(a[..., 3:] > 0, a, 0)))
-        out[n] = rgba(fx_pass(c, tint) if n == 'fx' else shade(thin(c)))
-    return out
+def zoom(a):  # phóng ×S kiểu láng giềng gần nhất: giữ nguyên từng điểm ảnh gốc
+    return np.repeat(np.repeat(a, S, 0), S, 1)
 
 # ── nhịp: lấy đà lâu, khung ra đòn nhanh, dư âm vừa phải ──
 def hit_frame(frames, a, z):
@@ -197,8 +103,7 @@ def main(out_dir, paths):
             if t.lower().startswith('attack'):
                 h = hits[t] = hit_frame(frames, a, z)
                 for i in range(a, z + 1): frames[i][0] = 110 if i < h - 1 else 70 if i == h - 1 else 55 if i == h else 85 if i == h + 1 else 100
-        tint = FX_TINT.get(name, FX_TINT['default'])
-        out = [(ms, remaster({n: img[n][y0:y1, x0:x1] for n in names}, tint)) for ms, img in frames]
+        out = [(ms, {n: zoom(img[n][y0:y1, x0:x1]) for n in names}) for ms, img in frames]
         w, h = int(x1 - x0) * S, int(y1 - y0) * S
         write_ase(os.path.join(out_dir, name + '.aseprite'), w, h, names, out, tags, pivot)
         cols = max(z - a + 1 for _, a, z in tags)
@@ -216,11 +121,10 @@ def main(out_dir, paths):
     open(js, 'w').write('// Sinh bởi tools/remaster.py — đừng sửa tay\nconst CHARS = ' + json.dumps(chars) + ';\nif (typeof module === "object") module.exports = CHARS;\n')
     print(js, os.path.getsize(js), 'byte')
 
-def selftest():  # python3 tools/remaster.py --test : ghi/đọc .aseprite khứ hồi, EPX giữ bảng màu, viền dày 2px mài còn 1px
+def selftest():  # python3 tools/remaster.py --test : ghi/đọc .aseprite khứ hồi, phóng giữ nguyên điểm ảnh
     import tempfile
     a = np.zeros((6, 6, 4), np.uint8); a[1:5, 1:5] = (0, 0, 0, 255); a[2:4, 2:4] = (200, 60, 60, 255)
-    e = epx(u32(a)); assert e.shape == (12, 12) and set(np.unique(e)) <= set(np.unique(u32(a)))
-    K0, K = is_line(e), is_line(thin(e)); assert K0[5:7, 3].all() and (K[5:7, 2] & ~K[5:7, 3]).all()  # giữa cạnh trái: 2px → 1px
+    z = zoom(a); assert z.shape == (12, 12, 4) and (z[::2, ::2] == a).all() and (z[1::2, 1::2] == a).all()
     f = os.path.join(tempfile.mkdtemp(), 't.aseprite'); write_ase(f, 6, 6, ['body'], [(100, {'body': a})], [('Idle', 0, 0)], [3, 5])
     W, H, tags, fr = read_ase(f); assert (W, H, tags, fr[0][0]) == (6, 6, [('Idle', 0, 0)], 100) and (fr[0][1]['body'] == a).all()
     print('ok')

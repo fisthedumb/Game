@@ -9,7 +9,7 @@ Mở `index.html` trong trình duyệt là chơi được (không cần build, k
 | `game.js` | Renderer canvas 480×270 + giao diện; chỉ phát lại sự kiện engine trả về. |
 | `test.js` | Luật chọn mục tiêu, đôn hàng, khóa kép chiêu cuối, roll Mana, tất định, vòng khắc chế (mô phỏng đấu tay đôi). |
 | `studio.html` | Xưởng hoạt họa: đấu trường thử đòn (khựng khung, rung màn, thanh máu, gục/hồi sinh), bàn xem từng khung, tấm sprite. Đọc `remaster/chars.js`. |
-| `tools/remaster.py` | Phóng ×2 sprite từ file `.aseprite` (lớp shadow/body/fx): viền mảnh 1px, mép sáng/tối, lấp lánh thép, vệt chém nhiều tông. `python3 tools/remaster.py remaster A.aseprite B.aseprite …` → `remaster/<tên>.aseprite` + `remaster/chars.js`. Thư mục `remaster/` không lên repo (giấy phép gói gốc). |
+| `tools/remaster.py` | Phóng ×2 sprite từ file `.aseprite` (lớp shadow/body/fx), giữ nguyên từng điểm ảnh gốc; chỉnh nhịp đòn (lấy đà lâu, ra đòn nhanh). `python3 tools/remaster.py remaster A.aseprite B.aseprite …` → `remaster/<tên>.aseprite` + `remaster/chars.js`. Thư mục `remaster/` không lên repo (giấy phép gói gốc). |
 | `vfx.js` | Hiệu ứng PVFX Foundry 1.3 (CC0, xem `vfx-LICENSE.txt`). Sinh lại: `node tools/vfx.js <thư mục gói>`. |
 
 Chế độ: PvE, PvP 2 người cùng máy, Sàn Đấu Tập (hình rơm 6 class). Công cụ: tốc độ 1/0.5/0.25×, tạm dừng / bước 1 khung (Space / `.`), hitbox, máy tự đánh, xem 8 trạng thái hoạt họa, nhật ký sát thương có công thức.
