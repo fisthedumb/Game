@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xưởng Hoạt Họa — Chiến Binh Đại Kiếm</title>
-<meta name="claude:search" content="Xưởng hoạt họa pixel art cho nhân vật Chiến Binh Đại Kiếm Đỏ Thẫm: trận thử với hình rơm, vệt chém, nổ sao, sóng địa chấn, rung màn hình, hitstop; bàn xem từng khung với 8 trạng thái, tốc độ chậm, onion skin, lưới điểm ảnh; xuất tấm sprite PNG và JSON kiểu Aseprite.">
+<title>Xưởng Hoạt Họa — Đấu trường</title>
+<meta name="claude:search" content="Xưởng hoạt họa pixel art: bốn nhân vật Kiếm sĩ, Orc rìu, Quỷ đỏ, Huyết quái phóng to ×2 có thêm chi tiết; đấu trường thử đòn với vệt chém, tia va chạm, mũi tên bay, khựng khung, rung màn, thanh máu, số sát thương, gục ngã và hồi sinh; bàn xem từng khung, tấm sprite tải về.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@ main{max-width:1240px;margin:0 auto;padding:12px max(2vw,16px) 40px;display:grid
 .screen{width:min(100%,calc((100svh - 250px)*1.7778));min-width:min(100%,340px);margin:0 auto;border:3px solid #181418;box-shadow:0 0 0 2px var(--line);background:#000}
 .screen canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated}
 .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
-.screen+.bar{width:min(100%,max(calc((100svh - 250px)*1.7778),340px));margin-inline:auto}
+.screen+.ctl{width:min(100%,max(calc((100svh - 250px)*1.7778),340px));margin-inline:auto}
 .bar button{min-height:40px;padding:4px 12px;background:var(--panel2);border:1px solid var(--line);border-bottom:3px solid #181418;border-radius:5px;cursor:pointer;color:var(--ink)}
 .bar button small{display:block;font-size:12px;color:var(--mute);line-height:1.1}
 .bar button:hover:not(:disabled){border-color:var(--ice)}
@@ -37,11 +37,12 @@ main{max-width:1240px;margin:0 auto;padding:12px max(2vw,16px) 40px;display:grid
 .bar button[aria-pressed=true]{background:var(--ice);color:#181418;border-color:var(--ice)}
 .bar button[aria-pressed=true] small{color:#181418}
 .bar button.ult{border-color:#b07722;color:var(--gold)}
+.bar .lab{min-width:6.5em;color:var(--mute)}
 .bar .sep{width:1px;height:26px;background:var(--line);margin:0 4px}
 .desk{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:16px;align-items:start}
 .view{position:relative;border:3px solid #181418;box-shadow:0 0 0 2px var(--line);background:#6b6872}
-.view canvas{display:block;width:100%;height:auto;aspect-ratio:96/80;image-rendering:pixelated}
-.view.grid canvas{background-image:linear-gradient(#0000001f 1px,transparent 1px),linear-gradient(90deg,#0000001f 1px,transparent 1px);background-size:calc(100%/96) calc(100%/80)}
+.view canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.view.grid canvas{background-image:linear-gradient(#0000001f 1px,transparent 1px),linear-gradient(90deg,#0000001f 1px,transparent 1px);background-size:calc(100%/var(--gw,96)) calc(100%/var(--gh,80))}
 .info{font-family:VT323,monospace;font-size:22px;line-height:1.15;margin:10px 0 0;color:var(--ink)}
 .info span{color:var(--mute)}
 .info b{color:var(--gold);font-weight:400}
@@ -50,7 +51,7 @@ main{max-width:1240px;margin:0 auto;padding:12px max(2vw,16px) 40px;display:grid
 .strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .strip button{padding:0;border:2px solid #181418;background:#6b6872;cursor:pointer;position:relative}
 .strip button[aria-current=true]{border-color:var(--ice);box-shadow:0 0 0 2px var(--ice)}
-.strip canvas{display:block;width:144px;height:120px;image-rendering:pixelated}
+.strip canvas{display:block;width:144px;height:auto;image-rendering:pixelated}
 .strip i{position:absolute;left:3px;top:1px;font:normal 18px/1 VT323,monospace;color:#fff;text-shadow:1px 1px 0 #181418}
 .strip em{position:absolute;right:3px;bottom:1px;font:normal 16px/1 VT323,monospace;color:var(--gold);text-shadow:1px 1px 0 #181418}
 .sheet{overflow:auto;border:2px solid #181418;background:repeating-conic-gradient(#5d5a64 0 25%,#67646e 0 50%) 0 0/16px 16px;max-height:70svh}
@@ -58,39 +59,36 @@ main{max-width:1240px;margin:0 auto;padding:12px max(2vw,16px) 40px;display:grid
 .note{color:#d6cde0;font-size:14px;margin:6px 0 10px;max-width:70ch}
 kbd{font:14px VT323,monospace;padding:0 4px;border:1px solid var(--line);border-radius:3px;background:#15111a}
 @media (max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.strip canvas{width:96px;height:80px}}
+@media (max-width:600px){.strip canvas{width:96px}}
 </style>
 </head>
 <body>
 <header class="top">
   <h1>Xưởng Hoạt Họa</h1>
-  <p id="sub">Chiến Binh Đại Kiếm Đỏ Thẫm · khung 96×80</p>
+  <p id="sub">Nhân vật phóng ×2, thêm khối sáng tối và vệt chém mới</p>
   <a href="index.html">Về sân đấu</a>
 </header>
 <main>
   <section class="panel" aria-labelledby="h-scene">
-    <h2 id="h-scene">Trận thử</h2>
-    <p class="lede">Bấm một chiêu: chiến binh lao tới, chém hình rơm rồi chạy về. Kèm vệt chém, nổ sao, khựng khung, rung màn, sóng địa chấn.</p>
-    <div class="screen"><canvas id="sc" width="320" height="180" role="img" aria-label="Sân thử lúc hoàng hôn: chiến binh đại kiếm bên trái, hình rơm bên phải"></canvas></div>
-    <div class="bar" id="acts">
-      <button data-seq="basic">Chém Ngang<small>đòn thường</small></button>
-      <button data-seq="skill">Liên Trảm<small>kỹ năng · 3 nhát</small></button>
-      <button data-seq="ult" class="ult">Giáng Kiếm<small>tuyệt kỹ</small></button>
-      <button data-seq="hit">Trúng đòn<small>bị đánh</small></button>
-      <button data-seq="death">Gục ngã<small>chết</small></button>
-      <button data-seq="revive">Hồi sinh<small>đứng dậy</small></button>
-      <button data-seq="all">Trình diễn<small>chạy hết lượt</small></button>
-      <span class="sep"></span>
-      <span>Tốc độ</span>
+    <h2 id="h-scene">Đấu trường</h2>
+    <p class="lede">Chọn hai nhân vật rồi bấm một đòn: nhân vật lao tới, chém trúng đối thủ, rồi quay về. Đòn nặng có khựng khung, rung màn và chớp sáng. Hết máu thì gục, rồi được hồi sinh.</p>
+    <div class="screen"><canvas id="sc" width="240" height="135" role="img" aria-label="Đấu trường lúc hoàng hôn: một nhân vật bên trái, một bên phải"></canvas></div>
+    <div class="ctl">
+    <div class="bar" id="pickL"><span class="lab">Bên trái</span></div>
+    <div class="bar" id="pickR"><span class="lab">Bên phải</span></div>
+    <div class="bar" id="acts"></div>
+    <div class="bar" id="speed"><span class="lab">Tốc độ</span>
       <button data-sp="1" aria-pressed="true">1×</button><button data-sp="0.5" aria-pressed="false">0.5×</button><button data-sp="0.25" aria-pressed="false">0.25×</button>
+    </div>
     </div>
   </section>
 
   <section class="panel" aria-labelledby="h-desk">
     <h2 id="h-desk">Bàn dựng khung</h2>
-    <p class="lede">Xem từng trạng thái ở tốc độ chậm hoặc từng khung. Phím tắt: <kbd>Space</kbd> chạy/dừng, <kbd>←</kbd> <kbd>→</kbd> lùi/tiến khung, <kbd>1</kbd>–<kbd>8</kbd> chọn trạng thái.</p>
+    <p class="lede">Xem từng trạng thái chậm hoặc từng khung. Khung có chữ <b class="num">ĐÒN</b> là khung chạm đích. Phím tắt: <kbd>Space</kbd> chạy/dừng, <kbd>←</kbd> <kbd>→</kbd> lùi/tiến khung, <kbd>1</kbd>–<kbd>7</kbd> chọn trạng thái.</p>
+    <div class="bar" id="pickV" style="margin:0 0 10px"><span class="lab">Nhân vật</span></div>
     <div class="desk">
-      <div class="view grid" id="view"><canvas id="big" width="96" height="80" role="img" aria-label="Khung hình phóng to"></canvas></div>
+      <div class="view grid" id="view"><canvas id="big" role="img" aria-label="Khung hình phóng to"></canvas></div>
       <div class="side">
         <h3>Trạng thái</h3>
         <div class="bar" id="states"></div>
@@ -107,6 +105,7 @@ kbd{font:14px VT323,monospace;padding:0 4px;border:1px solid var(--line);border-
           <button id="tGrid" aria-pressed="true">Lưới điểm ảnh</button>
           <button id="tPivot" aria-pressed="true">Gốc & mặt đất</button>
           <button id="tOnion" aria-pressed="false">Bóng khung trước</button>
+          <button id="tFx" aria-pressed="true">Vệt chém</button>
         </div>
         <p class="info" id="info" aria-live="polite"></p>
       </div>
@@ -116,73 +115,55 @@ kbd{font:14px VT323,monospace;padding:0 4px;border:1px solid var(--line);border-
 
   <section class="panel" aria-labelledby="h-sheet">
     <h2 id="h-sheet">Tấm sprite</h2>
-    <p class="note">Mỗi hàng là một trạng thái, mỗi ô 96×80, điểm gốc (40, 72) ở giữa hai bàn chân. JSON theo định dạng Aseprite (frames + frameTags + thời lượng từng khung). Bản gốc có tách lớp nằm ở <code>art/crimson.aseprite</code>: 12 lớp bộ phận, 8 tag, slice "goc" mang điểm neo — mở thẳng bằng Aseprite để sửa tay.</p>
-    <p class="note">Hiệu ứng va chạm, bụi, hào quang, hồi sinh: PVFX Foundry 1.3 (CC0, bậc "strict").</p>
-    <div class="bar" style="margin:0 0 10px"><button id="dlPng">Tải crimson.png</button><button id="dlJson">Tải crimson.json</button></div>
-    <div class="sheet"><canvas id="sheet" role="img" aria-label="Tấm sprite đầy đủ"></canvas></div>
+    <p class="note">Mỗi hàng là một trạng thái. Lớp thân và lớp vệt chém ghép chung. Bản tách lớp (shadow, body, fx), có tag và slice "goc" mang điểm neo, nằm ở <code>remaster/&lt;tên&gt;.aseprite</code>. Mở thẳng bằng Aseprite để sửa tay tiếp.</p>
+    <p class="note">Hiệu ứng va chạm, mũi tên, bụi, hồi sinh lấy từ PVFX Foundry 1.3 (CC0, bậc "strict").</p>
+    <div class="bar" style="margin:0 0 10px"><button id="dlPng">Tải tấm sprite PNG</button></div>
+    <div class="sheet"><canvas id="sheet" role="img" aria-label="Tấm sprite đầy đủ của nhân vật đang chọn"></canvas></div>
   </section>
 </main>
 <script src="vfx.js"></script>
-<script src="art.js"></script>
+<script src="remaster/chars.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const A = ART.build(), W = A.w, H = A.h, PX = A.px, PY = A.py;
-const STATES = ART.STATES;
-const NAMES = { idle: 'Đứng thủ', run: 'Chạy lướt', basic: 'Chém Ngang', skill: 'Liên Trảm', ult: 'Giáng Kiếm', hit: 'Trúng đòn', death: 'Gục ngã', revive: 'Hồi sinh' };
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// ---- khung hình → canvas (thêm bản trắng để nháy khi trúng đòn)
-const cvs = (img, tint) => { // tint: 'w' trắng lóa, 'r' đỏ ửng (nháy khi trúng đòn)
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const d = new Uint8ClampedArray(img);
-  if (tint) for (let i = 0; i < d.length; i += 4) if (d[i + 3]) {
-    if (tint === 'w') d[i] = d[i + 1] = d[i + 2] = 255;
-    else { d[i] = Math.min(255, d[i] * 0.5 + 140); d[i + 1] *= 0.4; d[i + 2] *= 0.45; }
-  }
-  c.getContext('2d').putImageData(new ImageData(d, W, H), 0, 0); return c;
-};
-const FR = {};
-for (const s of STATES) {
-  let t = 0;
-  FR[s] = A.anims[s].map(f => { if (f.tgt != null) t = f.tgt; return { ...f, c: cvs(f.img), w: cvs(f.img, 'w'), r: cvs(f.img, 'r'), t }; });
-  FR[s].hasT = A.anims[s].some(f => f.tgt != null);
+if (typeof CHARS === 'undefined') {
+  document.querySelector('main').innerHTML = '<section class="panel"><h2>Chưa có nhân vật</h2><p class="lede">Sinh từ gói nhân vật của bạn (file .aseprite có các lớp shadow, body, fx):</p><p><code>python3 tools/remaster.py remaster Soldier.aseprite Orc.aseprite …</code></p></section>';
+  throw new Error('thiếu remaster/chars.js');
 }
-
-// ---- tiện ích vẽ điểm ảnh
-const pixArt = (w, h, draw, out = '#1c1520') => {
-  const g = Array.from({ length: h }, () => Array(w).fill(null));
-  draw((x, y, c) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < w && y < h) g[y][x] = c; });
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    let col = g[j][i];
-    if (!col && out && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => g[j + b] && g[j + b][i + a])) col = out;
-    if (col) { x.fillStyle = col; x.fillRect(i, j, 1, 1); }
-  }
-  return c;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAMES = Object.keys(CHARS);
+const LABEL = { Soldier: 'Kiếm sĩ', Orc: 'Orc rìu', Demon_A: 'Quỷ đỏ', 'Blood Monster_A': 'Huyết quái' };
+const TAGVN = { Idle: 'Đứng thủ', Walk: 'Đi', Attack01: 'Đòn 1', Attack02: 'Đòn 2', Attack03: 'Đòn 3', Hurt: 'Trúng đòn', Death: 'Gục ngã' };
+const label = n => LABEL[n] || n;
+// hiệu ứng khi đòn chạm đích; đòn không có trong bảng: Attack01 nhẹ, còn lại nặng
+const STYLE = {
+  Soldier: { Attack01: ['impacts/hit-spark'], Attack02: ['impacts/crit-hit', 'impacts/shockwave-ring'], Attack03: ['projectiles/arrow-impact'] },
+  Orc: { Attack01: ['impacts/metal-clang'], Attack02: ['impacts/ground-slam', 'impacts/crit-hit'] },
+  Demon_A: { Attack01: ['impacts/hit-spark'], Attack02: ['impacts/crit-hit', 'impacts/shockwave-ring'] },
+  'Blood Monster_A': { Attack01: ['impacts/punch-hit'], Attack02: ['impacts/crit-hit', 'impacts/punch-hit'] },
 };
-const sh3 = (dx, dy, r, [l, m, d]) => { const s = (dx * -0.6 + dy * -0.8) / r; return s > 0.35 ? l : s < -0.35 ? d : m; };
+const RANGED = { Soldier: { Attack03: 1 } };
+const GROUND = new Set(['impacts/ground-slam', 'impacts/shockwave-ring']);
+const style = (n, tag) => ({ fx: (STYLE[n] || {})[tag] || (tag === 'Attack01' ? ['impacts/hit-spark'] : ['impacts/crit-hit']), heavy: tag !== 'Attack01', ranged: !!(RANGED[n] || {})[tag] });
 
-// hình rơm 30×48, gốc (15,47)
-const DUMMY = pixArt(30, 48, P => {
-  for (let y = 30; y < 48; y++) for (let x = 14; x <= 15; x++) P(x, y, x === 14 ? '#8a5a33' : '#5a3820');
-  for (let y = 19; y <= 22; y++) for (let x = 2; x <= 27; x++) P(x, y, y === 19 ? '#f2d27a' : y === 22 ? '#a5702c' : (x + y) % 3 ? '#d9a94a' : '#c18f3c');
-  for (const [x, y] of [[1, 18], [0, 20], [1, 23], [28, 18], [29, 20], [28, 23], [3, 17], [26, 17]]) P(x, y, '#d9a94a');
-  for (let y = 15; y <= 35; y++) for (let x = 8; x <= 21; x++) {
-    const ex = (x - 14.5) / 7, ey = (y - 25) / 11; if (ex * ex + ey * ey > 1.05) continue;
-    P(x, y, x < 11 ? '#f2d27a' : x > 18 ? '#a5702c' : (x + (y >> 2)) % 3 === 0 ? '#c18f3c' : '#d9a94a');
-  }
-  for (const y of [17, 32]) for (let x = 9; x <= 20; x++) P(x, y, (x & 1) ? '#7a4a2a' : '#5e3820');
-  for (let a = 0; a < 6.3; a += 0.2) P(14.5 + Math.cos(a) * 3.4, 25 + Math.sin(a) * 3.4, '#c92f3c');
-  P(14, 25, '#c92f3c'); P(15, 25, '#c92f3c'); P(14, 24, '#f2655b');
-  for (let y = 2; y <= 15; y++) for (let x = 8; x <= 21; x++) {
-    const dx = x - 14.5, dy = y - 9; if (dx * dx + dy * dy > 42) continue;
-    P(x, y, sh3(dx, dy, 6.5, ['#ecd6aa', '#c9a56f', '#94744a']));
-  }
-  for (const [x, y] of [[11, 0], [13, 1], [15, 0], [17, 1], [12, 2], [16, 2], [14, 1]]) P(x, y, '#f2d27a');
-  for (const ox of [11, 16]) { P(ox, 7, '#3a2418'); P(ox + 2, 7, '#3a2418'); P(ox + 1, 8, '#3a2418'); P(ox, 9, '#3a2418'); P(ox + 2, 9, '#3a2418'); }
-  for (let x = 12; x <= 17; x++) P(x, 12, (x & 1) ? '#5e3820' : '#94744a');
-});
-const DUMMY_W = (() => { const c = document.createElement('canvas'); c.width = 30; c.height = 48; const x = c.getContext('2d'); x.drawImage(DUMMY, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, 30, 48); return c; })();
+// ---- cắt tấm sprite thành từng khung (thân, vệt chém, bản trắng/đỏ/xanh để nháy và bóng mờ)
+const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const decode = src => { const im = new Image(); im.src = src; return im.decode().then(() => im); };
+async function prepare(C) {
+  const [b, f, s] = await Promise.all([C.body, C.fx, C.shadow].map(decode));
+  C.sh = s; C.T = {};
+  for (const [tag, d] of Object.entries(C.tags)) C.T[tag] = d.ms.map((ms, i) => {
+    const cut = (im, tint) => {
+      const c = mk(C.w, C.h), x = c.getContext('2d'); x.drawImage(im, i * C.w, d.row * C.h, C.w, C.h, 0, 0, C.w, C.h);
+      if (tint) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = tint; x.fillRect(0, 0, C.w, C.h); }
+      return c;
+    };
+    return { ms, c: cut(b), fx: cut(f), w: cut(b, '#ffffff'), r: cut(b, '#ff2a48a0'), g: cut(b, '#8fe6f2') };
+  });
+  // kích thước thật lấy từ khung đứng: cao tới đỉnh đầu, mép trước tính từ điểm gốc
+  const box = (cs) => { let x1 = 0, y0 = C.h; for (const c of cs) { const a = c.getContext('2d').getImageData(0, 0, C.w, C.h).data; for (let i = 3; i < a.length; i += 4) if (a[i] > 100) { const p = (i - 3) / 4, x = p % C.w, y = (p / C.w) | 0; if (x > x1) x1 = x; if (y < y0) y0 = y; } } return { x1, y0 }; };
+  const idle = box([C.T.Idle[0].c]); C.hgt = C.py - idle.y0; C.front = idle.x1 - C.px + 1;
+  C.reach = {}; for (const [tag, d] of Object.entries(C.tags)) if (d.hit >= 0) C.reach[tag] = box([C.T[tag][d.hit].c, C.T[tag][d.hit].fx]).x1 - C.px + 1;
+}
 
 // nền hoàng hôn 320×180, mặt đất ở GY
 const SW = 320, SH = 180, GY = 140;
@@ -229,247 +210,265 @@ function digits(g, str, cx, cy, s, col) {
   });
 }
 
-// ---- cảnh thử
+// ---- đấu trường
 const g = $('sc').getContext('2d'); g.imageSmoothingEnabled = false;
-const HOME = 92, DX = 238, ULTX = DX - 26, NEAR = DX - 30;
-let speed = 1, stopT = 0, shake = 0, flash = 0, busy = false, clock = 0;
-const parts = [];
-const hero = { x: HOME, air: 0, anim: 'idle', f: 0, t: 0, loop: true, flip: false, white: 0, goal: null, aura: false, lines: false, dead: false };
-const dum = { x: DX, a: 0, va: 0, white: 0, sq: 0 };
-const rnd = (a, b) => a + Math.random() * (b - a);
-const add = p => parts.push({ age: 0, layer: 1, ...p });
-
-function setAnim(name, loop = false) {
-  Object.assign(hero, { anim: name, f: 0, t: 0, loop }); enter();
-  return new Promise(r => hero.done = r);
-}
-function runTo(x) {
-  hero.flip = x < hero.x; hero.goal = x; if (hero.anim !== 'run') setAnim('run', true);
-  fx('movement/air-dash-burst@holy', hero.x + (hero.flip ? 6 : -6), GY - 14, { flip: hero.flip, layer: 0 });
-  return new Promise(r => hero.arrive = r);
-}
+// cảnh 240×135 cắt từ nền 320×180 (lệch CAM) cho nhân vật to hơn trên màn
+const CAM = [-40, -34];
+let speed = 1, stopT = 0, shake = 0, flash = 0, zoom = 0, zc = [160, 110], busy = false;
+const parts = [], rnd = (a, b) => a + Math.random() * (b - a);
+const add = p => (parts.push({ age: 0, layer: 1, ...p }), p);
 const wait = ms => new Promise(r => add({ kind: 'timer', life: ms, done: r, layer: -1 }));
-function enter() { const ev = FR[hero.anim][hero.f].ev; if (ev && FX[ev]) FX[ev](); }
-
-// hiệu ứng: sprite từ PVFX Foundry (CC0) + vài nét tự vẽ (tia lửa kéo kiếm, vệt lao, số sát thương)
 const VIMG = Object.fromEntries(Object.entries(VFX).map(([k, v]) => { const im = new Image(); im.src = v.src; return [k, im]; }));
-// skip: bỏ qua khung "chụm" đầu để lúc khựng khung đứng đúng khung lóe sáng
-const fx = (id, x, y, o = {}) => add({ kind: 'vfx', id, x, y, life: o.loop ? Infinity : VFX[id].frames.reduce((a, f) => a + f[2], 0), ...o, age: o.skip ? VFX[id].frames[0][2] : 0 });
-const num = (x, y, v, col = '#ffffff', s = 2) => add({ kind: 'num', x, y, v: String(v), col, s, life: 900 });
-function hitDummy(dmg, big) {
-  const hx = dum.x - 2 + rnd(-2, 2), hy = GY - 25 + rnd(-3, 3);
-  fx(big ? 'impacts/crit-hit' : 'impacts/hit-spark', hx, hy, { skip: true });
-  num(hx + rnd(-6, 6), hy - 20, big ? dmg + '!' : dmg, big ? '#ffe066' : '#ffffff', big ? 3 : 2);
-  dum.va += big ? 0.09 : 0.05; dum.white = 90; dum.sq = big ? 1 : 0.4;
-  stopT = big ? 110 : 70; if (!RM) shake = Math.max(shake, big ? 3.5 : 2);
-}
-const FX = {
-  step: () => fx('movement/footstep-puff', hero.x + (hero.flip ? 4 : -4), GY, { flip: hero.flip, layer: 0 }),
-  hit: () => hitDummy(Math.round(rnd(112, 131)), false),
-  hit2: () => hitDummy(Math.round(rnd(178, 196)), true),
-  charge: () => { hero.aura = true; fx('status/power-up-aura', hero.x, GY, { loop: true, follow: true, until: () => !hero.aura, layer: 0 }); },
-  jump: () => { hero.aura = false; fx('movement/double-jump-ring@holy', hero.x, GY, { layer: 0 }); fx('smoke/landing-dust', hero.x, GY, { layer: 0 }); },
-  dive: () => { hero.lines = true; },
-  slam: () => {
-    hero.lines = false; stopT = 150; if (!RM) { shake = 7; flash = 0.7; }
-    fx('impacts/ground-slam', ULTX + 17, GY, { layer: 0 });
-    hitDummy(Math.round(rnd(318, 342)), true); dum.va += 0.08;
-  },
-  land: () => fx('smoke/landing-dust', hero.x, GY),
-  hurt: () => {
-    hero.white = 260; stopT = 70; if (!RM) shake = Math.max(shake, 2);
-    num(hero.x - 8, GY - 56, '-' + Math.round(rnd(84, 97)), '#ff7a7a', 2);
-    fx('impacts/hit-spark', hero.x + 12, GY - 26, { skip: true });
-    fx('emotes/sweat-drop', hero.x + 12, GY - 40);
-  },
-  thud: () => { fx('smoke/dust-puff', hero.x - 6, GY); if (!RM) shake = Math.max(shake, 2); },
-};
+// skip: bỏ n khung "chụm" đầu để lúc khựng khung đứng đúng khung lóe sáng (arrow-impact tự vẽ cả mũi tên bay tới: bỏ 3)
+const SKIP = { 'projectiles/arrow-impact': 3 };
+const fx = (id, x, y, o = {}) => add({ kind: 'vfx', id, x, y, life: o.loop ? Infinity : VFX[id].frames.reduce((a, f) => a + f[2], 0), ...o, age: VFX[id].frames.slice(0, o.skip || 0).reduce((a, f) => a + f[2], 0) });
+const num = (x, y, v, col, s) => add({ kind: 'num', x, y, v: String(v), col, s, life: 900 });
 
-const SEQ = {
-  basic: async () => { await runTo(NEAR); hero.flip = false; await setAnim('basic'); await runTo(HOME); },
-  skill: async () => { await runTo(NEAR); hero.flip = false; await setAnim('skill'); await runTo(HOME); },
-  ult: async () => { await setAnim('ult'); },
-  hit: async () => { add({ kind: 'slash', x: hero.x + 4, y: GY - 30, life: 140 }); await wait(90); await setAnim('hit'); },
-  death: async () => { await setAnim('death'); hero.dead = true; },
-  revive: async () => { fx('holy/resurrect', hero.x - 2, GY, { layer: 0 }); await wait(520); hero.dead = false; await setAnim('revive'); },
-  all: async () => { for (const k of ['basic', 'skill', 'ult', 'hit', 'death']) { await SEQ[k](); idle(); await wait(k === 'death' ? 700 : 420); } await SEQ.revive(); },
-};
-function idle() { hero.flip = false; if (!hero.dead) setAnim('idle', true); }
-async function go(k) {
-  if (busy) return; busy = true; syncActs();
-  if (k === 'all' && hero.dead) await SEQ.revive();
-  await SEQ[k]();
-  idle(); busy = false; syncActs();
+const mkF = (n, side) => ({ n, C: CHARS[n], dir: side ? -1 : 1, home: side ? 232 : 88, x: side ? 232 : 88, kx: 0, anim: 'Idle', f: 0, t: 0, loop: true, rate: 1, back: false,
+  goal: null, dash: false, white: 0, hp: 1000, lag: 1000, lagT: 0, dead: false, pending: null, ghosts: [], gT: 0 });
+const F = [mkF('Soldier', 0), mkF(NAMES.includes('Orc') ? 'Orc' : NAMES[NAMES.length - 1], 1)];
+const face = A => A.dir * (A.back ? -1 : 1);
+
+function play(A, tag, loop = false, rate = 1) { Object.assign(A, { anim: tag, f: 0, t: 0, loop, rate }); enter(A); return new Promise(r => A.done = r); }
+const idle = A => { A.back = false; if (!A.dead) play(A, 'Idle', true); };
+function walkTo(A, x, dash) {
+  A.back = Math.sign(x - A.x) !== A.dir; A.goal = x; A.dash = dash; play(A, 'Walk', true, dash ? 1.8 : 1.2);
+  if (dash) fx('movement/air-dash-burst@holy', A.x - face(A) * 6, GY - 14, { flip: face(A) < 0, layer: 0 });
+  return new Promise(r => A.arrive = r);
 }
-function syncActs() {
-  for (const b of $('acts').querySelectorAll('[data-seq]')) {
-    const k = b.dataset.seq;
-    b.disabled = busy || (hero.dead ? !['revive', 'all'].includes(k) : k === 'revive');
-  }
+function enter(A) {
+  const d = A.C.tags[A.anim];
+  if (A.anim === 'Walk' && A.f % 4 === 1) fx('movement/footstep-puff', A.x - face(A) * 4, GY, { flip: face(A) < 0, layer: 0 });
+  if (A.pending && A.anim === A.pending.tag && A.f === d.hit) strike(A);
+  if (A.anim === 'Death' && A.f === d.ms.length - 1) { fx('smoke/dust-puff', A.x, GY, { layer: 0 }); if (!RM) shake = Math.max(shake, 2); }
 }
-$('acts').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.seq) go(b.dataset.seq);
-  if (b.dataset.sp) { speed = +b.dataset.sp; for (const o of $('acts').querySelectorAll('[data-sp]')) o.setAttribute('aria-pressed', o === b); }
+// khoảng đứng để mũi vũ khí lút vào người đối thủ vài điểm ảnh, không để hai thân chồng lên nhau
+const gap = (A, D, tag) => Math.max(A.C.front + D.C.front - 2, D.C.front + (A.C.reach[tag] || A.C.front) - 7);
+
+function strike(A) {
+  const { D, tag, S } = A.pending; A.pending = null;
+  if (!S.ranged) return impact(A, D, S);
+  const x0 = A.x + A.dir * (A.C.reach[tag] - 4), x1 = D.x - A.dir * Math.min(D.C.front - 3, 10), sp = 330;
+  fx('projectiles/arrow-flight', x0, GY - Math.round(A.C.hgt * 0.5), { loop: true, life: Math.abs(x1 - x0) / sp * 1000, vx: A.dir * sp, flip: A.dir < 0, done: () => impact(A, D, S) });
+}
+function impact(A, D, S) {
+  const hx = D.x - A.dir * Math.min(D.C.front - 4, 9), hy = GY - Math.round(D.C.hgt * 0.5);
+  for (const id of S.fx) fx(id, GROUND.has(id) ? D.x - A.dir * 4 : hx, GROUND.has(id) ? GY : hy, { flip: A.dir < 0, skip: GROUND.has(id) ? 0 : SKIP[id] || 1, layer: GROUND.has(id) ? 0 : 1 });
+  const dmg = Math.round(S.heavy ? rnd(170, 210) : rnd(90, 120));
+  num(hx + rnd(-5, 5), GY - D.C.hgt - 28, S.heavy ? dmg + '!' : dmg, S.heavy ? '#ffe066' : '#ffffff', 2);
+  D.hp = Math.max(0, D.hp - dmg); D.lagT = 380; D.white = 260; D.kx = A.dir * (S.heavy ? 8 : 4);
+  stopT = S.heavy ? 130 : 75;
+  if (!RM) { shake = Math.max(shake, S.heavy ? 4 : 2); if (S.heavy) { flash = 0.22; zoom = 0.06; zc = [hx, hy]; } }
+  if (D.hp > 0) play(D, 'Hurt').then(() => idle(D));
+  else { D.dead = true; fx('impacts/death-poof', D.x, GY - D.C.hgt / 2); D.dying = play(D, 'Death'); }
+}
+async function attack(A, D, tag) {
+  const S = style(A.n, tag);
+  if (!S.ranged) await walkTo(A, D.x - A.dir * gap(A, D, tag), true);
+  A.back = false; A.pending = { D, tag, S };
+  await play(A, tag);
+  if (!S.ranged) { await walkTo(A, A.home, false); A.back = false; }
+  idle(A);
+  if (D.dead) { await D.dying; await wait(650); await revive(D); }
+}
+async function revive(D) {
+  fx('holy/resurrect', D.x, GY, { layer: 0 }); await wait(560);
+  Object.assign(D, { dead: false, hp: 1000, lag: 1000 }); idle(D);
+}
+const attacks = A => Object.keys(A.C.tags).filter(t => t.startsWith('Attack'));
+async function duel() {
+  for (let i = 0; i < 6; i++) { const A = F[i % 2], ts = attacks(A); await attack(A, F[1 - i % 2], ts[(Math.random() * ts.length) | 0]); await wait(260); }
+}
+async function go(job) { if (busy) return; busy = true; sync(); await job(); busy = false; sync(); }
+
+// ---- nút
+function chips(el, cur, onPick) {
+  el.querySelectorAll('button').forEach(b => b.remove());
+  for (const n of NAMES) { const b = document.createElement('button'); b.textContent = label(n); b.dataset.n = n; b.setAttribute('aria-pressed', n === cur); b.onclick = () => onPick(n); el.append(b); }
+}
+function setFighter(i, n) {
+  const A = F[i]; A.n = n; A.C = CHARS[n]; idle(A); chips($(i ? 'pickR' : 'pickL'), n, k => !busy && setFighter(i, k)); acts();
+}
+function acts() {
+  const el = $('acts'); el.textContent = '';
+  F.forEach((A, i) => {
+    el.insertAdjacentHTML('beforeend', `<span class="lab">${label(A.n)} đánh</span>`);
+    for (const t of attacks(A)) {
+      const b = document.createElement('button'), S = style(A.n, t);
+      b.innerHTML = `${TAGVN[t] || t}<small>${S.ranged ? 'bắn xa' : S.heavy ? 'đòn nặng' : 'đòn nhẹ'}</small>`; if (S.heavy) b.className = 'ult';
+      b.onclick = () => go(() => attack(A, F[1 - i], t)); el.append(b);
+    }
+    el.insertAdjacentHTML('beforeend', '<span class="sep"></span>');
+  });
+  const b = document.createElement('button'); b.innerHTML = 'Giao đấu<small>6 lượt qua lại</small>'; b.onclick = () => go(duel); el.append(b);
+  sync();
+}
+function sync() { for (const b of document.querySelectorAll('#acts button, #pickL button, #pickR button')) b.disabled = busy; }
+$('speed').addEventListener('click', e => {
+  const b = e.target.closest('[data-sp]'); if (!b) return;
+  speed = +b.dataset.sp; for (const o of $('speed').querySelectorAll('[data-sp]')) o.setAttribute('aria-pressed', o === b);
 });
 
+// ---- cập nhật
+function tick(A, dt) {
+  A.kx *= Math.pow(0.985, dt);
+  if (A.lagT > 0) A.lagT -= dt; else A.lag = Math.max(A.hp, A.lag - dt * 0.6);
+  const fs = A.C.T[A.anim]; A.t += dt * A.rate;
+  while (A.t >= fs[A.f].ms) {
+    if (A.f + 1 < fs.length) { A.t -= fs[A.f].ms; A.f++; enter(A); if (stopT > 0) break; }
+    else if (A.loop) { A.t -= fs[A.f].ms; A.f = 0; enter(A); }
+    else { A.t = fs[A.f].ms; const d = A.done; A.done = null; d && d(); break; }
+  }
+  if (A.goal != null) {
+    const d = A.goal - A.x, st = Math.sign(d) * (A.dash ? 170 : 105) * dt / 1000;
+    if (Math.abs(d) <= Math.abs(st)) { A.x = A.goal; A.goal = null; const r = A.arrive; A.arrive = null; r && r(); }
+    else A.x += st;
+    if (A.dash && (A.gT -= dt) <= 0) { A.gT = 70; A.ghosts.push({ c: fs[A.f].g, x: A.x, face: face(A), age: 0 }); }
+  }
+  for (const q of A.ghosts) q.age += dt;
+  A.ghosts = A.ghosts.filter(q => q.age < 180);
+}
 function update(dt) {
-  shake = Math.max(0, shake - dt * 0.018); flash = Math.max(0, flash - dt * 0.004);
-  hero.white = Math.max(0, hero.white - dt); dum.white = Math.max(0, dum.white - dt);
+  shake = Math.max(0, shake - dt * 0.018); flash = Math.max(0, flash - dt * 0.004); zoom = Math.max(0, zoom - dt * 0.0004);
+  for (const A of F) A.white = Math.max(0, A.white - dt);
   if (stopT > 0) { stopT -= dt; return; }
-  clock += dt;
-  // hoạt họa
-  const fs = FR[hero.anim]; hero.t += dt;
-  while (hero.t >= fs[hero.f].ms) {
-    if (hero.f + 1 < fs.length) { hero.t -= fs[hero.f].ms; hero.f++; enter(); if (stopT > 0) break; }
-    else if (hero.loop) { hero.t -= fs[hero.f].ms; hero.f = 0; enter(); }
-    else { hero.t = fs[hero.f].ms; const d = hero.done; hero.done = null; d && d(); break; }
-  }
-  const cur = fs[hero.f], nx = fs[hero.f + 1] || cur, p = Math.min(1, hero.t / cur.ms);
-  hero.air = cur.air + (nx.air - cur.air) * p;
-  if (fs.hasT) hero.x = HOME + (ULTX - HOME) * (cur.t + (nx.t - cur.t) * p);
-  // di chuyển
-  if (hero.goal != null) {
-    const d = hero.goal - hero.x, st = Math.sign(d) * 165 * dt / 1000;
-    if (Math.abs(d) <= Math.abs(st)) { hero.x = hero.goal; hero.goal = null; const a = hero.arrive; hero.arrive = null; a && a(); }
-    else hero.x += st;
-    if (Math.random() < dt / 30) { const tx = hero.x + (hero.flip ? 26 : -26); add({ kind: 'spark', x: tx, y: GY - 1, vx: (hero.flip ? 1 : -1) * rnd(-20, 60), vy: rnd(-90, -30), life: rnd(140, 260), g: 400 }); }
-  }
-  if (hero.lines && Math.random() < dt / 12) add({ kind: 'line', x: hero.x + rnd(-14, 18), y: GY - hero.air - rnd(10, 60), len: rnd(8, 18), life: 130 });
-  // hình rơm: lò xo
-  dum.va += -dum.a * 0.012 * dt - dum.va * 0.006 * dt; dum.a += dum.va * dt * 0.06; dum.sq = Math.max(0, dum.sq - dt * 0.006);
-  // hạt
+  for (const A of F) tick(A, dt);
   for (let i = parts.length - 1; i >= 0; i--) {
-    const q = parts[i]; q.age += dt; const s = dt / 1000;
-    if (q.vx != null) { q.x += q.vx * s; q.y += (q.vy || 0) * s; if (q.g) q.vy += q.g * s; }
-    else if (q.vy != null) q.y += q.vy * s;
-    if (q.follow) q.x = hero.x;
-    if (q.age >= q.life || (q.until && q.until())) { parts.splice(i, 1); q.done && q.done(); }
+    const q = parts[i]; q.age += dt;
+    if (q.vx != null) q.x += q.vx * dt / 1000;
+    if (q.age >= q.life) { parts.splice(i, 1); q.done && q.done(); }
   }
 }
 
-const disc = (cx, cy, rx, ry, col) => { g.fillStyle = col; for (let y = -Math.floor(ry); y <= ry; y++) { const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (y * y) / (ry * ry)))); g.fillRect(Math.round(cx - w), Math.round(cy + y), w * 2 + 1, 1); } };
-
+// ---- vẽ
 function drawPart(q) {
   const k = q.age / q.life;
-  switch (q.kind) {
-    case 'vfx': {
-      const v = VFX[q.id], total = v.frames.reduce((a, f) => a + f[2], 0); let t = q.loop ? q.age % total : q.age, f = v.frames[0];
-      for (const fr of v.frames) { f = fr; if ((t -= fr[2]) < 0) break; }
-      g.save(); g.translate(Math.round(q.x), Math.round(q.y)); if (q.flip) g.scale(-1, 1);
-      g.drawImage(VIMG[q.id], f[0], f[1], v.w, v.h, -v.px, -v.py, v.w, v.h); g.restore();
-      break;
-    }
-    case 'spark': { g.fillStyle = k < 0.5 ? '#fff4cc' : '#f5a442'; for (let i = 0; i < 3; i++) g.fillRect(Math.round(q.x - q.vx * 0.008 * i), Math.round(q.y - q.vy * 0.008 * i), 1, 1); break; }
-    case 'num': {
-      const rise = q.age < 160 ? q.age / 160 * 12 : 12 + (q.age - 160) * 0.012, s = q.s + (q.age < 90 ? 1 : 0);
-      if (k > 0.75 && (q.age >> 5) & 1) break;
-      digits(g, q.v, q.x, q.y - rise, s, q.col); break;
-    }
-    case 'line': g.globalAlpha = 0.7 * (1 - k); g.fillStyle = '#ffffff'; g.fillRect(Math.round(q.x), Math.round(q.y - k * 40), 1, Math.round(q.len)); g.globalAlpha = 1; break;
-    case 'slash': { const t = Math.min(1, k * 2.5); g.globalAlpha = 1 - Math.max(0, k - 0.5) * 2; for (let j = 0; j < 3; j++) { const ox = q.x - 4 + j * 5; for (let i = 0; i < 18 * t; i++) { g.fillStyle = '#c92f3c'; g.fillRect(ox + 8 - i * 0.6 - 1, q.y - 9 + i, 3, 1); g.fillStyle = '#ffffff'; g.fillRect(ox + 8 - i * 0.6, q.y - 9 + i, 1, 1); } } g.globalAlpha = 1; break; }
+  if (q.kind === 'vfx') {
+    const v = VFX[q.id], total = v.frames.reduce((a, f) => a + f[2], 0); let t = q.loop ? q.age % total : q.age, f = v.frames[0];
+    for (const fr of v.frames) { f = fr; if ((t -= fr[2]) < 0) break; }
+    g.save(); g.translate(Math.round(q.x), Math.round(q.y)); if (q.flip) g.scale(-1, 1);
+    g.drawImage(VIMG[q.id], f[0], f[1], v.w, v.h, -v.px, -v.py, v.w, v.h); g.restore();
+  } else if (q.kind === 'num') {
+    const rise = q.age < 160 ? q.age / 160 * 12 : 12 + (q.age - 160) * 0.012, s = q.s + (q.age < 90 ? 1 : 0);
+    if (!(k > 0.75 && (q.age >> 5) & 1)) digits(g, q.v, q.x, q.y - rise, s, q.col);
   }
 }
-
+function hpBar(A) {
+  if (A.dead && A.anim === 'Death' && A.f === A.C.tags.Death.ms.length - 1) return;
+  const w = 28, x = Math.round(A.x - w / 2), y = Math.round(GY - A.C.hgt - 9), r = A.hp / 1000;
+  g.fillStyle = '#1c1520'; g.fillRect(x - 1, y - 1, w + 2, 5);
+  g.fillStyle = '#4a3a52'; g.fillRect(x, y, w, 3);
+  g.fillStyle = '#fff4e6'; g.fillRect(x, y, Math.round(w * A.lag / 1000), 3);
+  g.fillStyle = r > 0.5 ? '#7dd35a' : r > 0.25 ? '#f2c14a' : '#e8434f'; g.fillRect(x, y, Math.round(w * r), 3);
+  g.fillStyle = '#ffffff55'; g.fillRect(x, y, Math.round(w * r), 1);
+}
+function drawF(A) {
+  const C = A.C, fr = C.T[A.anim][A.f], x = Math.round(A.x + A.kx);
+  for (const q of A.ghosts) { g.save(); g.globalAlpha = 0.3 * (1 - q.age / 180); g.translate(Math.round(q.x), GY); g.scale(q.face, 1); g.drawImage(q.c, -C.px, -C.py); g.restore(); }
+  g.save(); g.translate(x, GY); g.scale(face(A), 1);
+  g.drawImage(A.white > 180 ? fr.w : A.white > 0 ? fr.r : fr.c, -C.px, -C.py);
+  g.drawImage(fr.fx, -C.px, -C.py); g.restore();
+}
 function draw() {
-  const ox = shake ? Math.round(rnd(-shake, shake)) : 0, oy = shake ? Math.round(rnd(-shake, shake) * 0.6) : 0;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(BG, 0, 0); // phủ mép khi rung
-  g.setTransform(1, 0, 0, 1, ox, oy); g.drawImage(BG, 0, 0);
+  const ox = shake ? Math.round(rnd(-shake, shake)) : 0, oy = shake ? Math.round(rnd(-shake, shake) * 0.6) : 0, z = 1 + zoom;
+  g.setTransform(1, 0, 0, 1, CAM[0], CAM[1]); g.drawImage(BG, 0, 0); // phủ mép khi rung
+  g.setTransform(z, 0, 0, z, CAM[0] + ox + (1 - z) * zc[0], CAM[1] + oy + (1 - z) * zc[1]); g.drawImage(BG, 0, 0);
+  for (const A of F) { g.save(); g.translate(Math.round(A.x + A.kx), GY); g.scale(face(A), 1); g.drawImage(A.C.sh, -A.C.px, -A.C.py); g.restore(); }
   for (const q of parts) if (q.layer === 0) drawPart(q);
-  // bóng đổ
-  g.globalAlpha = 0.32; disc(dum.x, GY, 9, 2, '#000'); disc(hero.x - 1, GY, Math.max(5, 13 - hero.air / 4), Math.max(1, 2.5 - hero.air / 30), '#000'); g.globalAlpha = 1;
-  // hình rơm
-  g.save(); g.translate(dum.x, GY); g.rotate(dum.a); g.scale(1 + dum.sq * 0.08, 1 - dum.sq * 0.1);
-  g.drawImage(dum.white > 0 ? DUMMY_W : DUMMY, -15, -47); g.restore();
-  // chiến binh
-  const fr = FR[hero.anim][hero.f], hx = Math.round(hero.x), hy = Math.round(GY - hero.air);
-  g.save(); g.translate(hx, hy); if (hero.flip) g.scale(-1, 1);
-  g.drawImage(hero.white > 120 ? fr.w : hero.white > 0 ? fr.r : fr.c, -PX, -PY); g.restore();
+  // ai đang ra đòn thì vẽ sau cùng, vệt chém đè lên đối thủ
+  const order = F[0].pending || F[0].anim.startsWith('Attack') ? [F[1], F[0]] : [F[0], F[1]];
+  for (const A of order) drawF(A);
   for (const q of parts) if (q.layer === 1) drawPart(q);
+  for (const A of F) hpBar(A);
   g.setTransform(1, 0, 0, 1, 0, 0);
-  if (flash > 0) { g.globalAlpha = Math.min(1, flash); g.fillStyle = '#fff8e6'; g.fillRect(0, 0, SW, SH); g.globalAlpha = 1; }
+  if (flash > 0) { g.globalAlpha = Math.min(1, flash); g.fillStyle = '#fff8e6'; g.fillRect(0, 0, 240, 135); g.globalAlpha = 1; }
 }
 
 // ---- bàn dựng khung
 const bg = $('big').getContext('2d');
-const V = { s: 'idle', f: 0, t: 0, play: true, sp: 1, pivot: true, onion: false };
-const stBar = $('states');
-STATES.forEach((s, i) => { const b = document.createElement('button'); b.dataset.st = s; b.innerHTML = `${NAMES[s]}<small>${s} · ${FR[s].length} khung</small>`; b.title = `Phím ${i + 1}`; stBar.append(b); });
-stBar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.st); });
+const V = { n: 'Soldier', s: 'Idle', f: 0, t: 0, play: true, sp: 1, pivot: true, onion: false, fx: true };
+function pickChar(n) {
+  V.n = n; const C = CHARS[n]; chips($('pickV'), n, pickChar);
+  Object.assign($('big'), { width: C.w, height: C.h }); $('big').style.aspectRatio = `${C.w}/${C.h}`;
+  $('view').style.setProperty('--gw', C.w); $('view').style.setProperty('--gh', C.h);
+  const st = $('states'); st.textContent = '';
+  Object.keys(C.tags).forEach((s, i) => { const b = document.createElement('button'); b.dataset.st = s; b.innerHTML = `${TAGVN[s] || s}<small>${s} · ${C.tags[s].ms.length} khung</small>`; b.title = `Phím ${i + 1}`; st.append(b); });
+  pick(C.tags[V.s] ? V.s : 'Idle'); sheet();
+}
+$('states').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.st); });
 function pick(s) { V.s = s; V.f = 0; V.t = 0; strip(); vdraw(); }
+const frameOf = (C, s, i) => { const c = mk(C.w, C.h), x = c.getContext('2d'), f = C.T[s][i]; x.drawImage(f.c, 0, 0); if (V.fx) x.drawImage(f.fx, 0, 0); return c; };
 function strip() {
-  for (const b of stBar.children) b.setAttribute('aria-pressed', b.dataset.st === V.s);
+  const C = CHARS[V.n];
+  for (const b of $('states').children) b.setAttribute('aria-pressed', b.dataset.st === V.s);
   const el = $('strip'); el.textContent = '';
-  FR[V.s].forEach((f, i) => {
+  C.T[V.s].forEach((f, i) => {
     const b = document.createElement('button'); b.setAttribute('aria-label', `Khung ${i + 1}`);
-    const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(f.c, 0, 0);
-    b.append(c); b.insertAdjacentHTML('beforeend', `<i>${i + 1}</i>${f.ev ? `<em>${f.ev}</em>` : ''}`);
+    const c = frameOf(C, V.s, i); c.style.aspectRatio = `${C.w}/${C.h}`;
+    b.append(c); b.insertAdjacentHTML('beforeend', `<i>${i + 1}</i>${C.tags[V.s].hit === i ? '<em>ĐÒN</em>' : ''}`);
     b.onclick = () => { V.f = i; V.t = 0; setPlay(false); vdraw(); };
     el.append(b);
   });
 }
 function vdraw() {
-  const fs = FR[V.s], f = fs[V.f];
-  bg.clearRect(0, 0, W, H);
-  if (V.pivot) { bg.fillStyle = '#00000038'; bg.fillRect(0, PY + 1, W, H - PY - 1); bg.fillStyle = '#8fe6f2aa'; bg.fillRect(0, PY, W, 1); }
+  const C = CHARS[V.n], fs = C.T[V.s], f = fs[V.f];
+  bg.clearRect(0, 0, C.w, C.h);
+  if (V.pivot) { bg.fillStyle = '#00000038'; bg.fillRect(0, C.py + 1, C.w, C.h - C.py - 1); bg.fillStyle = '#8fe6f2aa'; bg.fillRect(0, C.py, C.w, 1); }
+  bg.drawImage(C.sh, 0, 0);
   if (V.onion && fs.length > 1) { bg.globalAlpha = 0.28; bg.drawImage(fs[(V.f - 1 + fs.length) % fs.length].c, 0, 0); bg.globalAlpha = 1; }
-  bg.drawImage(f.c, 0, 0);
-  if (V.pivot) { bg.fillStyle = '#8fe6f2'; bg.fillRect(PX - 2, PY, 5, 1); bg.fillRect(PX, PY - 2, 1, 5); }
-  $('info').innerHTML = `${NAMES[V.s]} <span>·</span> khung <b>${V.f + 1}</b>/${fs.length} <span>·</span> ${f.ms} ms` +
-    `<br><span>bay</span> ${f.air}px <span>· tiến</span> ${fs.hasT ? Math.round(f.t * 100) + '%' : '—'} <span>· sự kiện</span> <b>${f.ev || '—'}</b>`;
+  bg.drawImage(f.c, 0, 0); if (V.fx) bg.drawImage(f.fx, 0, 0);
+  if (V.pivot) { bg.fillStyle = '#8fe6f2'; bg.fillRect(C.px - 2, C.py, 5, 1); bg.fillRect(C.px, C.py - 2, 1, 5); }
+  $('info').innerHTML = `${label(V.n)} · ${TAGVN[V.s] || V.s} <span>·</span> khung <b>${V.f + 1}</b>/${fs.length} <span>·</span> ${f.ms} ms` +
+    `<br><span>khung ${C.w}×${C.h} · gốc</span> (${C.px}, ${C.py}) <span>· chạm đích</span> <b>${C.tags[V.s].hit >= 0 ? 'khung ' + (C.tags[V.s].hit + 1) : '—'}</b>`;
   [...$('strip').children].forEach((b, i) => b.setAttribute('aria-current', i === V.f));
 }
-const setPlay = on => { V.play = on; $('play').setAttribute('aria-pressed', on); $('play').textContent = on ? 'Đang chạy' : 'Đã dừng'; };
-const stepF = d => { setPlay(false); const n = FR[V.s].length; V.f = (V.f + d + n) % n; V.t = 0; vdraw(); };
+function setPlay(on) { V.play = on; $('play').setAttribute('aria-pressed', on); $('play').textContent = on ? 'Đang chạy' : 'Đang dừng'; }
+const step = d => { const n = CHARS[V.n].T[V.s].length; V.f = (V.f + d + n) % n; V.t = 0; setPlay(false); vdraw(); };
 $('play').onclick = () => setPlay(!V.play);
-$('prev').onclick = () => stepF(-1);
-$('next').onclick = () => stepF(1);
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
 document.querySelectorAll('[data-vsp]').forEach(b => b.onclick = () => { V.sp = +b.dataset.vsp; document.querySelectorAll('[data-vsp]').forEach(o => o.setAttribute('aria-pressed', o === b)); });
-const tog = (id, fn) => $(id).onclick = () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); fn(on); vdraw(); };
-tog('tGrid', on => $('view').classList.toggle('grid', on));
-tog('tPivot', on => V.pivot = on);
-tog('tOnion', on => V.onion = on);
-addEventListener('keydown', e => {
+const tog = (id, k, after) => $(id).onclick = () => { V[k] = !V[k]; $(id).setAttribute('aria-pressed', V[k]); after && after(); vdraw(); };
+tog('tGrid', 'grid', () => $('view').classList.toggle('grid', V.grid)); V.grid = true;
+tog('tPivot', 'pivot'); tog('tOnion', 'onion'); tog('tFx', 'fx', strip);
+document.addEventListener('keydown', e => {
   if (e.target.closest('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tags = Object.keys(CHARS[V.n].tags);
   if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); setPlay(!V.play); }
-  else if (e.key === 'ArrowLeft') stepF(-1);
-  else if (e.key === 'ArrowRight') stepF(1);
-  else if (/^[1-8]$/.test(e.key)) pick(STATES[e.key - 1]);
+  else if (e.key === 'ArrowLeft') step(-1);
+  else if (e.key === 'ArrowRight') step(1);
+  else if (/^[1-9]$/.test(e.key) && tags[e.key - 1]) pick(tags[e.key - 1]);
 });
 function vtick(dt) {
   if (!V.play) return;
-  const fs = FR[V.s]; V.t += dt * V.sp; let ch = false;
-  while (V.t >= fs[V.f].ms) { V.t -= fs[V.f].ms; V.f = (V.f + 1) % fs.length; ch = true; }
-  if (ch) vdraw();
+  const fs = CHARS[V.n].T[V.s]; V.t += dt * V.sp;
+  let moved = false; while (V.t >= fs[V.f].ms) { V.t -= fs[V.f].ms; V.f = (V.f + 1) % fs.length; moved = true; }
+  if (moved) vdraw();
 }
 
-// ---- tấm sprite + JSON Aseprite
-const sheet = $('sheet'), maxN = Math.max(...STATES.map(s => FR[s].length));
-sheet.width = maxN * W; sheet.height = STATES.length * H;
-const sg = sheet.getContext('2d'), frames = [], tags = [];
-STATES.forEach((s, r) => {
-  tags.push({ name: s, from: frames.length, to: frames.length + FR[s].length - 1, direction: 'forward', color: '#000000ff' });
-  FR[s].forEach((f, i) => {
-    sg.drawImage(f.c, i * W, r * H);
-    frames.push({ filename: `crimson ${s} ${i}`, frame: { x: i * W, y: r * H, w: W, h: H }, rotated: false, trimmed: false, spriteSourceSize: { x: 0, y: 0, w: W, h: H }, sourceSize: { w: W, h: H }, duration: f.ms });
-  });
-});
-const ASE = { frames, meta: { app: 'loi-the-art', version: '1', image: 'crimson.png', format: 'RGBA8888', size: { w: sheet.width, h: sheet.height }, scale: '1', frameTags: tags, pivot: { x: PX, y: PY },
-  events: Object.fromEntries(STATES.map(s => [s, FR[s].map((f, i) => f.ev && { frame: i, ev: f.ev, air: f.air, tgt: f.t }).filter(Boolean)])) } };
-const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
-$('dlPng').onclick = () => sheet.toBlob(b => save(b, 'crimson.png'));
-$('dlJson').onclick = () => save(new Blob([JSON.stringify(ASE, null, 1)], { type: 'application/json' }), 'crimson.json');
+// ---- tấm sprite
+let sheetC;
+function sheet() {
+  const C = CHARS[V.n], tags = Object.keys(C.tags), cols = Math.max(...tags.map(t => C.tags[t].ms.length));
+  sheetC = $('sheet'); Object.assign(sheetC, { width: cols * C.w, height: tags.length * C.h });
+  const x = sheetC.getContext('2d'); x.clearRect(0, 0, sheetC.width, sheetC.height);
+  tags.forEach((t, r) => C.T[t].forEach((f, i) => { x.drawImage(C.sh, i * C.w, r * C.h); x.drawImage(f.c, i * C.w, r * C.h); x.drawImage(f.fx, i * C.w, r * C.h); }));
+  sheetC.style.width = sheetC.width * 2 + 'px';
+}
+$('dlPng').onclick = () => sheetC.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = V.n.replace(/\s+/g, '_') + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
 
-// ---- vòng lặp
-setAnim('idle', true); syncActs(); pick('idle');
-$('sub').textContent += ` · ${STATES.length} trạng thái · ${STATES.reduce((a, s) => a + FR[s].length, 0)} khung`;
-let last = performance.now();
-(function loop(now) {
-  const dt = Math.min(50, now - last); last = now;
-  update(dt * speed); vtick(dt); draw();
-  requestAnimationFrame(loop);
-})(last);
-window.__studio = { go, hero, FR, parts };
+// ---- chạy
+(async () => {
+  await Promise.all(Object.values(CHARS).map(prepare));
+  $('sub').textContent = `${NAMES.length} nhân vật · phóng ×2, thêm khối sáng tối và vệt chém mới · ${Object.values(CHARS).reduce((a, C) => a + Object.values(C.tags).reduce((b, d) => b + d.ms.length, 0), 0)} khung`;
+  setFighter(0, F[0].n); setFighter(1, F[1].n); pickChar(V.n);
+  let last = performance.now();
+  (function loop(now) {
+    const dt = Math.min(50, now - last); last = now;
+    update(dt * speed); vtick(dt); draw();
+    requestAnimationFrame(loop);
+  })(last);
+  window.__studio = { go, attack, duel, F, CHARS, parts };
+})();
 </script>
 </body>
 </html>

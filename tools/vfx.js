@@ -3,8 +3,9 @@
 const fs = require('fs'), path = require('path');
 const root = process.argv[2];
 if (!root) { console.error('Cách dùng: node tools/vfx.js <thư mục pvfx>'); process.exit(1); }
-const PICK = ['impacts/hit-spark', 'impacts/crit-hit', 'impacts/ground-slam', 'holy/resurrect', 'status/power-up-aura', 'movement/double-jump-ring@holy',
-  'movement/air-dash-burst@holy', 'movement/footstep-puff', 'smoke/landing-dust', 'smoke/dust-puff', 'emotes/sweat-drop']; // tên@biến-thể-màu
+const PICK = ['impacts/hit-spark', 'impacts/crit-hit', 'impacts/ground-slam', 'impacts/metal-clang', 'impacts/punch-hit', 'impacts/shockwave-ring',
+  'impacts/death-poof', 'holy/resurrect', 'movement/air-dash-burst@holy', 'movement/footstep-puff', 'smoke/landing-dust', 'smoke/dust-puff',
+  'projectiles/arrow-flight', 'projectiles/arrow-impact']; // tên@biến-thể-màu
 const out = {};
 for (const id of PICK) {
   const [eff, variant] = id.split('@'), dir = path.join(root, 'effects', eff, ...(variant ? ['variants', variant] : []), 'strict', 'grid');
