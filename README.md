@@ -1,5 +1,7 @@
 # Lời Thề Tiền Tuyến — prototype chiến thuật theo lượt (pixel art)
 
+**Thiết kế game hoàn chỉnh (Godot 4):** [GDD](docs/GDD.md) · [Tech Stack](docs/TECH.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md). Bản web dưới đây là prototype dùng làm tham chiếu luật.
+
 Mở `index.html` trong trình duyệt là chơi được (không cần build, không thư viện). Kiểm tra luật & cân bằng: `node test.js`.
 
 | File | Vai trò |
