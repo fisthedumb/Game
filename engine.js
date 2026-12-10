@@ -1,6 +1,6 @@
 // engine.js — Lõi trận đấu thuần logic: không DOM, không thời gian thực, không Math.random.
 // State là JSON thuần; trận đấu tái lập chính xác từ (setup, seed, actions) → sẵn để đồng bộ PvP (chỉ gửi action).
-// API: E = Engine(GAME_DATA) → create(setup) · start(s) · check(s, skillId) · legal(s, skill) · act(s, {skill, target}) · ai(s) · calc(...) · effRow(s, u)
+// API: E = Engine(GAME_DATA) → create(setup) · start(s) · check(s, skillId) · legal(s, skill) · act(s, {skill, target}) · ai(s) · calc(...) · guarded(s, team)
 function Engine(D) {
   const R = D.rules;
   const rand = s => { // mulberry32, trạng thái nằm trong s.rng
@@ -16,9 +16,23 @@ function Engine(D) {
   const U = (s, id) => s.units.find(u => u.id === id);
   const foe = t => (t === 'A' ? 'B' : 'A');
   const alive = (s, team) => s.units.filter(u => !u.dead && (!team || u.team === team));
-  const frontAlive = (s, team) => alive(s, team).some(u => u.row === 'front');
-  // Luật đôn hàng: Back chỉ được che khi Frontier còn người
-  const effRow = (s, u) => (u.row === 'back' && frontAlive(s, u.team) ? 'back' : 'front');
+  // Hàng sau chỉ được che khi tiền tuyến còn Tanker/Warrior đứng (Assassin đứng trước nhưng không che)
+  const guarded = (s, team) => alive(s, team).some(u => u.row === 'front' && cls(u).line === 'guard');
+  // Xếp hàng theo class, không theo người chơi: Tanker/Warrior lên trước (theo thứ tự ô), rồi Assassin, tối đa frontSlots người.
+  // Ai thừa đứng hàng sau làm dự bị và tự tiến lên khi tiền tuyến có người gục.
+  function form(s, team, ev) {
+    const rank = u => ({ guard: 0, front: 1 })[cls(u).line] ?? 9;
+    const front = new Set(alive(s, team).filter(u => rank(u) < 9).sort((a, b) => rank(a) - rank(b) || a.slot - b.slot).slice(0, R.frontSlots));
+    for (const u of alive(s, team)) {
+      const row = front.has(u) ? 'front' : 'back';
+      if (row !== u.row) { u.row = row; ev && ev.push({ t: 'move', u: u.id, row }); }
+    }
+  }
+  function regroup(s, team, ev, was) {
+    form(s, team, ev);
+    const now = guarded(s, team);
+    if (was !== now && alive(s, team).length) ev.push({ t: 'guard', team, on: now });
+  }
   const buffMul = (u, stat) => 1 + u.buffs.reduce((a, b) => a + (b.stat === stat ? b.amt : 0), 0);
   const splits = (u, sk) => mods(u).split && sk.kind !== 'basic' && sk.target === 'enemy';
 
@@ -29,12 +43,13 @@ function Engine(D) {
         const h = m && D.heroes[m.hero];
         if (!h) return;
         s.units.push({
-          id: team + i, team, hero: m.hero, cls: h.cls, dummy: !!h.dummy, row: m.row === 'back' ? 'back' : 'front', gear: D.gear[m.gear] ? m.gear : null,
+          id: team + i, slot: i, team, hero: m.hero, cls: h.cls, dummy: !!h.dummy, row: 'back', gear: D.gear[m.gear] ? m.gear : null,
           ...h.stats, maxHp: h.stats.hp, mp: R.mpStart, shield: 0, shieldT: 0, buffs: [], dots: [], taunt: 0, stealth: 0, dead: false, cost: {},
           cd: Object.fromEntries(h.skills.map(k => [k.id, k.startCd ? k.startCd + 1 : 0])),
         });
       });
     if (!alive(s, 'A').length || !alive(s, 'B').length) throw Error('Mỗi đội cần ít nhất 1 nhân vật');
+    form(s, 'A'); form(s, 'B');
     return s;
   }
   const start = s => { const ev = []; if (!s.cur && !s.winner) advance(s, ev); return ev; };
@@ -97,14 +112,14 @@ function Engine(D) {
   }
 
   function kill(s, u, ev) {
-    const fa = frontAlive(s, u.team);
+    const was = guarded(s, u.team);
     Object.assign(u, { dead: true, hp: 0, shield: 0, shieldT: 0, dots: [], buffs: [], taunt: 0, stealth: 0 });
     ev.push({ t: 'death', u: u.id });
-    if (fa && !frontAlive(s, u.team) && alive(s, u.team).length) ev.push({ t: 'promote', team: u.team });
     if (s.training && u.dummy) { u.dead = false; u.hp = u.maxHp; ev.push({ t: 'revive', u: u.id, hp: u.hp }); }
+    regroup(s, u.team, ev, was);
   }
 
-  // Ai được chọn làm mục tiêu: Tàng hình → Lớp (Tanker/Warrior) → Khiêu khích
+  // Ai được chọn làm mục tiêu: Tàng hình → Tanker/Warrior chỉ với tới tiền tuyến khi địch còn người che → Khiêu khích
   function legal(s, sk, u = U(s, s.cur)) {
     if (sk.target === 'ally') return alive(s, u.team).map(x => x.id);
     if (sk.target === 'allyAny') return s.units.filter(x => x.team === u.team).map(x => x.id);
@@ -112,7 +127,7 @@ function Engine(D) {
     let c = alive(s, foe(u.team));
     const vis = c.filter(x => !x.stealth);
     if (vis.length) c = vis;
-    if (cls(u).target === 'layered') c = c.filter(x => effRow(s, x) === 'front');
+    if (cls(u).line === 'guard' && guarded(s, foe(u.team))) c = c.filter(x => x.row === 'front');
     const t = c.filter(x => x.taunt);
     return (t.length ? t : c).map(x => x.id);
   }
@@ -128,22 +143,26 @@ function Engine(D) {
     return { ok: true };
   }
 
-  const penalty = (s, u, t) =>
-    cls(u).target === 'penalty' && effRow(s, t) === 'back' && !(mods(u).noPenaltyIfPoisoned && t.dots.some(d => d.kind === 'poison')) ? R.backPenalty : 1;
+  // Che chắn hàng sau: còn Tanker/Warrior ở tiền tuyến thì hàng sau nhận 70% sát thương, 90% nếu kẻ đánh là Assassin
+  const cover = (s, u, t) => {
+    if (t.row !== 'back' || !guarded(s, t.team)) return 1;
+    if (u.cls === 'assassin') return R.backGuardAssassin;
+    return mods(u).noPenaltyIfPoisoned && t.dots.some(d => d.kind === 'poison') ? 1 : R.backGuard;
+  };
 
   // Công thức sát thương thuần chỉ số. roll = undefined → trả kỳ vọng (dùng cho AI & dự đoán trên nút)
   function calc(s, u, t, fx, o = {}) {
     const g = mods(u), magic = fx.type === 'magic';
     let dmg = (magic ? u.mag : u.atk) * buffMul(u, 'atk') * fx.p * (o.mult || 1);
-    const critC = fx.critIfBack && effRow(s, t) === 'back' ? 1 : u.crit;
+    const critC = fx.critIfBack && t.row === 'back' ? 1 : u.crit;
     const crit = o.roll == null ? null : o.roll < critC;
     dmg *= crit == null ? 1 + critC * (u.critDmg - 1) : crit ? u.critDmg : 1;
     const armor = magic ? 0 : Math.round(t.armor * buffMul(t, 'armor') * (1 - u.pen));
     const mit = magic ? 100 / (100 + t.res) : 100 / (100 + armor);
-    const pen = penalty(s, u, t);
+    const pen = cover(s, u, t);
     let bonus = (g.dmgMult || 1) * (o.low && g.lowRollBonus ? 1 + g.lowRollBonus : 1);
-    if (u.cls === 'assassin' && effRow(s, t) === 'back')
-      bonus *= 1 - Math.max(0, ...alive(s, t.team).filter(x => effRow(s, x) === 'back').map(x => mods(x).guardBackVsAssassin || 0));
+    if (u.cls === 'assassin' && t.row === 'back')
+      bonus *= 1 - Math.max(0, ...alive(s, t.team).filter(x => x.row === 'back').map(x => mods(x).guardBackVsAssassin || 0));
     return { amt: Math.max(1, Math.round(dmg * mit * pen * bonus)), crit, armor, mit, pen, bonus };
   }
 
@@ -178,7 +197,7 @@ function Engine(D) {
     if (to === 'target') return [tgt];
     if (to === 'allies') return alive(s, u.team);
     if (to === 'enemies') return alive(s, foe(u.team));
-    const row = alive(s, tgt.team).filter(x => effRow(s, x) === effRow(s, tgt));
+    const row = alive(s, tgt.team).filter(x => x.row === tgt.row);
     return to === 'row' ? row : row.filter(x => x !== tgt);
   }
   const DEF_TO = { enemy: 'target', ally: 'target', allyAny: 'target', self: 'self', enemies: 'enemies', random: 'random' };
@@ -196,7 +215,7 @@ function Engine(D) {
       case 'dot':
         for (const t of list) {
           addDot(c, t, fx, mult);
-          if (g.dotSpread) for (const o of alive(s, t.team).filter(x => x !== t && effRow(s, x) === effRow(s, t))) addDot(c, o, fx, mult * g.dotSpread);
+          if (g.dotSpread) for (const o of alive(s, t.team).filter(x => x !== t && x.row === t.row)) addDot(c, o, fx, mult * g.dotSpread);
         }
         break;
       case 'heal': {
@@ -215,10 +234,14 @@ function Engine(D) {
         for (const t of list) if (!t.dead) { t.mp = Math.min(R.mpMax, t.mp + fx.amt); ev.push({ t: 'mp', u: t.id, amt: fx.amt, mp: t.mp }); }
         break;
       case 'cleanse':
-        for (const t of list) if (t.dots.length) { t.dots = []; ev.push({ t: 'status', u: t.id, what: 'cleanse' }); }
+        for (const t of list) if (t.dots.length || t.buffs.some(b => b.amt < 0)) { t.dots = []; t.buffs = t.buffs.filter(b => b.amt > 0); ev.push({ t: 'status', u: t.id, what: 'cleanse' }); }
         break;
       case 'revive':
-        for (const t of list) if (t.dead) { t.dead = false; t.hp = Math.round(t.maxHp * fx.pct); ev.push({ t: 'revive', u: t.id, hp: t.hp }); }
+        for (const t of list) if (t.dead) {
+          const was = guarded(s, t.team);
+          t.dead = false; t.hp = Math.round(t.maxHp * fx.pct); ev.push({ t: 'revive', u: t.id, hp: t.hp });
+          regroup(s, t.team, ev, was);
+        }
         break;
       case 'selfHp': {
         const amt = Math.min(u.hp - 1, Math.round(u.hp * fx.pct));
@@ -274,7 +297,7 @@ function Engine(D) {
     return pick(usable.find(k => k.kind === 'basic'));
   }
 
-  return { create, start, check, legal, act, ai, calc, estimate, effRow: (s, u) => effRow(s, u), skillOf, unit: U, rules: R };
+  return { create, start, check, legal, act, ai, calc, estimate, guarded, skillOf, unit: U, rules: R };
 }
 
 if (typeof module === 'object') module.exports = Engine;

@@ -124,13 +124,15 @@ const nm = id => short(U(id));
 const isAI = u => auto || (setup.mode === 'pve' && u.team === 'B');
 const isBusy = () => queue.length > 0 || clock < busyUntil;
 const COLX = { A: { front: 182, back: 106 }, B: { front: 298, back: 374 } };
+// Vị trí theo hàng đang hiển thị (v.row đổi khi phát tới sự kiện 'move', không nhảy trước hoạt cảnh)
 function home(u) {
-  const mates = st.units.filter(x => x.team === u.team && x.row === u.row), i = mates.indexOf(u), n = mates.length;
-  return { x: COLX[u.team][E.effRow(st, u)] - (i % 2) * 14 * dirOf(u), y: Math.round(132 + (i + 0.5) * (116 / n)) };
+  const row = views[u.id].row, mates = st.units.filter(x => x.team === u.team && views[x.id].row === row), i = mates.indexOf(u), n = mates.length;
+  return { x: COLX[u.team][row] - (i % 2) * 14 * dirOf(u), y: Math.round(132 + (i + 0.5) * (116 / n)) };
 }
 function mkViews() {
   views = {};
-  for (const u of st.units) { const h = home(u); views[u.id] = { ...h, hp: u.hp, sh: u.shield, mp: u.mp, dead: u.dead, anim: null, ph: Math.random() * 6 }; }
+  for (const u of st.units) views[u.id] = { row: u.row, hp: u.hp, sh: u.shield, mp: u.mp, dead: u.dead, anim: null, ph: Math.random() * 6 };
+  for (const u of st.units) Object.assign(views[u.id], home(u));
 }
 const anim = (v, name, dur, o = {}) => { v.anim = { name, t0: clock, dur, ...o }; };
 const at = (t, fn) => { queue.push({ t, fn }); queue.sort((a, b) => a.t - b.t); };
@@ -159,7 +161,11 @@ function play(evs) {
       case 'status': at(t, () => status(e)); t += 0.05; break;
       case 'death': at(t, () => { anim(v, 'death', 0.55); v.dead = true; v.hp = v.sh = 0; dust(v.x, v.y, 10); log('sys', `${nm(e.u)} gục ngã`); }); t += 0.45; break;
       case 'revive': at(t, () => { v.dead = false; v.hp = e.hp; anim(v, 'revive', 0.9); fx({ k: 'pillar', id: e.u, dur: 0.9 }); log('heal', `${nm(e.u)} đứng dậy với ${e.hp} máu`); }); t += 0.5; break;
-      case 'promote': at(t, () => { banner(`Đôn hàng! Back Đội ${e.team} lên Frontier`); log('sys', `Frontier Đội ${e.team} trống — hàng Back bị đôn lên, mất che chắn`); }); t += 0.6; break;
+      case 'move': at(t, () => { v.row = e.row; anim(v, 'run', 0.5); log('sys', e.row === 'front' ? `${nm(e.u)} tiến lên tiền tuyến` : `${nm(e.u)} lùi về hàng sau`); }); t += 0.3; break;
+      case 'guard': at(t, () => {
+        banner(e.on ? `Đội ${e.team} dựng lại tiền tuyến` : `Tiền tuyến Đội ${e.team} vỡ!`);
+        log('sys', e.on ? `Đội ${e.team} lại có Tanker/Warrior đứng trước — hàng sau được che` : `Đội ${e.team} hết Tanker/Warrior ở tiền tuyến — hàng sau mất che chắn`);
+      }); t += 0.6; break;
       case 'end': t = Math.max(t, castEnd); at(t, () => { const s = e.winner === 'draw' ? 'Hòa' : `Đội ${e.winner} chiến thắng!`; banner(s, 'win'); log('round', s); }); break;
     }
   }
@@ -227,7 +233,7 @@ function onDmg(e, ce) {
   const f = [];
   if (e.crit) f.push('CHÍ MẠNG');
   f.push(e.type === 'magic' ? `phép, kháng ×${e.mit.toFixed(2)}` : `giáp hiệu dụng ${e.armor} → ×${e.mit.toFixed(2)}`);
-  if (e.pen < 1) f.push(`phạt xuyên tuyến ×${e.pen}`);
+  if (e.pen < 1) f.push(`hàng sau được che ×${e.pen}`);
   if (e.mult && e.mult !== 1) f.push(`lan hàng ×${e.mult}`);
   if (e.bonus !== 1) f.push(`trang bị ×${e.bonus.toFixed(2)}`);
   if (e.absorbed) f.push(`khiên chặn ${e.absorbed}`);
@@ -236,10 +242,11 @@ function onDmg(e, ce) {
 
 function status(e) {
   const v = views[e.u];
-  const L = { taunt: 'Khiêu khích', stealth: 'Tàng hình', poison: 'Trúng Độc', bleed: 'Chảy máu', cleanse: 'được giải hiệu ứng', atk: `+${Math.round(e.amt * 100)}% công`, armor: `+${Math.round(e.amt * 100)}% giáp` }[e.what];
+  const pct = e.amt > 0 ? `+${Math.round(e.amt * 100)}%` : `${Math.round(e.amt * 100)}%`;
+  const L = { taunt: 'Khiêu khích', stealth: 'Tàng hình', poison: 'Trúng Độc', bleed: 'Chảy máu', cleanse: 'được giải hiệu ứng xấu', atk: `${pct} công${e.amt < 0 ? ' (Suy Yếu)' : ''}`, armor: `${pct} giáp${e.amt < 0 ? ' (Phá Giáp)' : ''}` }[e.what];
   if (e.what === 'taunt') float('!', e.u, '#ff5a4a', 2);
   if (e.what === 'stealth') puff(v.x, v.y - 8);
-  if (e.what === 'atk' || e.what === 'armor') for (let i = 0; i < 6; i++) part(v.x + rnd(-7, 7), v.y - rnd(0, 14), 0, -30, 0.5, e.what === 'atk' ? '#ff9a2e' : '#c9d2e0');
+  if (e.what === 'atk' || e.what === 'armor') for (let i = 0; i < 6; i++) part(v.x + rnd(-7, 7), v.y - rnd(0, 14), 0, e.amt < 0 ? 30 : -30, 0.5, e.amt < 0 ? '#b65ae0' : e.what === 'atk' ? '#ff9a2e' : '#c9d2e0');
   if (e.what === 'cleanse') bubbles(e.u, '#fffbe8');
   log('sys', `${nm(e.u)}: ${L}${e.turns ? ` (${e.turns} lượt)` : ''}`);
 }
@@ -449,7 +456,7 @@ function frame(now) {
   for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= curDt; if (p.life <= 0) { parts.splice(i, 1); continue; } p.vy += p.grav * curDt; p.x += p.vx * curDt; p.y += p.vy * curDt; }
   shake = Math.max(0, shake - curDt * 12);
   if (st) {
-    for (const u of st.units) { const v = views[u.id], h = home(u); if (!v.anim || ['hit', 'death', 'revive'].includes(v.anim.name)) { v.x = lerp(v.x, h.x, Math.min(1, curDt * 6)); v.y = lerp(v.y, h.y, Math.min(1, curDt * 6)); } if (v.anim && v.anim.name !== 'death' && clock - v.anim.t0 > v.anim.dur) v.anim = null; }
+    for (const u of st.units) { const v = views[u.id], h = home(u); if (!v.anim || ['hit', 'death', 'revive', 'run'].includes(v.anim.name)) { v.x = lerp(v.x, h.x, Math.min(1, curDt * 6)); v.y = lerp(v.y, h.y, Math.min(1, curDt * 6)); } if (v.anim && v.anim.name !== 'death' && clock - v.anim.t0 > v.anim.dur) v.anim = null; }
     const busy = isBusy();
     if (busy !== wasBusy) { wasBusy = busy; hud(); }
     if (!busy && st.cur && !st.winner && isAI(U(st.cur))) {
@@ -483,8 +490,8 @@ function hud() {
   $('#order').innerHTML = (st.cur ? [st.cur, ...st.order] : st.order).map(U).filter(x => x && !x.dead).map((x, i) => `<span class="chip ${x.team}${i === 0 && st.cur ? ' now' : ''}">${short(x)}</span>`).join('');
   const who = $('#who'), sk = $('#skills'), hint = $('#hint');
   if (!u) { who.innerHTML = ''; sk.innerHTML = ''; hint.textContent = st.winner ? `${st.winner === 'draw' ? 'Hòa' : 'Đội ' + st.winner + ' thắng'}! Đổi đội hình bên dưới rồi bấm Vào trận.` : ''; return; }
-  const h = D.heroes[u.hero], key = artOf(u), sts = [u.taunt && `Khiêu khích ${u.taunt}`, u.stealth && 'Tàng hình', ...u.dots.map(d => `${d.kind === 'poison' ? 'Độc' : 'Chảy máu'} ${d.dmg}×${d.turns}`), ...u.buffs.map(b => `+${b.amt * 100 | 0}% ${b.stat === 'atk' ? 'công' : 'giáp'} ${b.turns}`)].filter(Boolean);
-  who.innerHTML = `<canvas width="16" height="22"></canvas><div><b>${h.name}</b><br><small>${D.classes[u.cls].name} · Đội ${u.team} · ${E.effRow(st, u) === 'front' ? 'Frontier' : 'Back'}${E.effRow(st, u) !== u.row ? ' (đôn lên)' : ''}${u.gear ? ' · ' + D.gear[u.gear].name : ''}</small>
+  const h = D.heroes[u.hero], key = artOf(u), sts = [u.taunt && `Khiêu khích ${u.taunt}`, u.stealth && 'Tàng hình', ...u.dots.map(d => `${d.kind === 'poison' ? 'Độc' : 'Chảy máu'} ${d.dmg}×${d.turns}`), ...u.buffs.map(b => `${b.amt > 0 ? '+' : ''}${Math.round(b.amt * 100)}% ${b.stat === 'atk' ? 'công' : 'giáp'} ${b.turns}`)].filter(Boolean);
+  who.innerHTML = `<canvas width="16" height="22"></canvas><div><b>${h.name}</b><br><small>${D.classes[u.cls].name} · Đội ${u.team} · ${u.row === 'front' ? 'Tiền tuyến' : E.guarded(st, u.team) ? 'Hàng sau (được che)' : 'Hàng sau (hở)'}${u.gear ? ' · ' + D.gear[u.gear].name : ''}</small>
     <div class="bar" title="HP"><i style="width:${100 * u.hp / u.maxHp}%"></i></div><div class="bar mp" title="MP"><i style="width:${u.mp}%"></i></div></div>
     <div class="st"><span class="num">HP ${u.hp}/${u.maxHp}${u.shield ? ' +' + u.shield : ''} · MP ${u.mp}/${R.mpMax}</span>${sts.length ? ' · ' + sts.join(' · ') : ''}</div>`;
   who.querySelector('canvas').getContext('2d').drawImage(ART[key].n, 0, 22 - ART[key].h);
@@ -563,27 +570,28 @@ $('#anims').addEventListener('click', e => {
 });
 
 // ───────── Xếp đội hình ─────────
-const P = (...a) => a.map(([hero, row, gear]) => ({ hero, row, gear }));
+// Hàng do class quyết định (engine tự xếp); thứ tự ô = thứ tự ưu tiên lên tiền tuyến
+const P = (...a) => a.map(([hero, gear]) => ({ hero, gear }));
 const PRESETS = {
-  'Cân bằng 2-4': P(['knight', 'front'], ['crimson', 'front'], ['ranger', 'back', 'venom_quiver'], ['bloodfire', 'back', 'chaos_dice'], ['saintess', 'back', 'stable_ring'], ['twinblade', 'back']),
-  'Bẫy Sát Thủ (Warrior ở Back)': P(['knight', 'front'], ['twinblade', 'front', 'blood_core'], ['crimson', 'back', 'rear_bulwark'], ['ranger', 'back'], ['bloodfire', 'back'], ['saintess', 'back']),
-  'Độc lan 3-3': P(['knight', 'front'], ['crimson', 'front', 'split_sigil'], ['twinblade', 'front'], ['ranger', 'back', 'plague_bloom'], ['bloodfire', 'back', 'venom_quiver'], ['saintess', 'back', 'stable_ring']),
-  'Full Sát Thủ': P(...Array(6).fill(['twinblade', 'front'])),
-  '0 Frontier (bị đôn hàng)': P(['knight', 'back'], ['crimson', 'back'], ['ranger', 'back'], ['bloodfire', 'back'], ['saintess', 'back'], ['twinblade', 'back']),
-  'Hình rơm đủ 6 Class': P(['dummy_tanker', 'front'], ['dummy_warrior', 'front'], ['dummy_assassin', 'front'], ['dummy_archer', 'back'], ['dummy_mage', 'back'], ['dummy_support', 'back']),
+  'Cân bằng 3-3': P(['knight'], ['crimson'], ['ranger', 'venom_quiver'], ['bloodfire', 'chaos_dice'], ['saintess', 'stable_ring'], ['twinblade']),
+  'Tường thép (2 dự bị)': P(['knight'], ['crimson', 'blood_core'], ['knight'], ['crimson'], ['twinblade'], ['saintess', 'rear_bulwark']),
+  'Độc lan': P(['knight'], ['crimson', 'split_sigil'], ['twinblade'], ['ranger', 'plague_bloom'], ['bloodfire', 'venom_quiver'], ['saintess', 'stable_ring']),
+  'Full Sát Thủ (không che)': P(...Array(6).fill(['twinblade'])),
+  'Không tiền tuyến': P(['ranger'], ['bloodfire'], ['saintess'], ['ranger'], ['bloodfire'], ['saintess']),
+  'Hình rơm đủ 6 Class': P(['dummy_tanker'], ['dummy_warrior'], ['dummy_assassin'], ['dummy_archer'], ['dummy_mage'], ['dummy_support']),
 };
-const DEFAULT = { seed: 7, mode: 'pve', A: PRESETS['Cân bằng 2-4'], B: PRESETS['Bẫy Sát Thủ (Warrior ở Back)'] };
+const DEFAULT = { seed: 7, mode: 'pve', A: PRESETS['Cân bằng 3-3'], B: PRESETS['Tường thép (2 dự bị)'] };
 const HE = Object.entries(D.heroes);
 const heroOpts = '<option value="">— trống —</option><optgroup label="Hero">' + HE.filter(([, h]) => !h.dummy).map(([id, h]) => `<option value="${id}">${h.short} · ${D.classes[h.cls].name}</option>`).join('') +
   '</optgroup><optgroup label="Sàn Đấu Tập">' + HE.filter(([, h]) => h.dummy).map(([id, h]) => `<option value="${id}">${h.short}</option>`).join('') + '</optgroup>';
 const gearOpts = '<option value="">Không trang bị</option>' + Object.entries(D.gear).map(([id, x]) => `<option value="${id}" title="${x.desc}">${x.name}</option>`).join('');
 for (const t of ['A', 'B']) {
-  $('#t' + t).innerHTML = [0, 1, 2, 3, 4, 5].map(i => `<div class="slot"><select id="h${t}${i}" aria-label="Đội ${t} ô ${i + 1}">${heroOpts}</select><select id="r${t}${i}" aria-label="Hàng"><option value="front">Frontier</option><option value="back">Back</option></select><select id="g${t}${i}" aria-label="Trang bị">${gearOpts}</select></div>`).join('');
+  $('#t' + t).innerHTML = [0, 1, 2, 3, 4, 5].map(i => `<div class="slot"><select id="h${t}${i}" aria-label="Đội ${t} ô ${i + 1}">${heroOpts}</select><select id="g${t}${i}" aria-label="Trang bị">${gearOpts}</select></div>`).join('');
   $('#p' + t).innerHTML = '<option value="">Đội hình mẫu…</option>' + Object.keys(PRESETS).map(k => `<option>${k}</option>`).join('');
   $('#p' + t).addEventListener('change', e => { if (e.target.value) fill(t, PRESETS[e.target.value]); e.target.value = ''; });
 }
-function fill(t, arr) { for (let i = 0; i < 6; i++) { const m = arr[i] || {}; $(`#h${t}${i}`).value = D.heroes[m.hero] ? m.hero : ''; $(`#r${t}${i}`).value = m.row === 'back' ? 'back' : 'front'; $(`#g${t}${i}`).value = D.gear[m.gear] ? m.gear : ''; } }
-const readTeam = t => [0, 1, 2, 3, 4, 5].map(i => ({ hero: $(`#h${t}${i}`).value, row: $(`#r${t}${i}`).value, gear: $(`#g${t}${i}`).value || null })).filter(m => m.hero);
+function fill(t, arr) { for (let i = 0; i < 6; i++) { const m = arr[i] || {}; $(`#h${t}${i}`).value = D.heroes[m.hero] ? m.hero : ''; $(`#g${t}${i}`).value = D.gear[m.gear] ? m.gear : ''; } }
+const readTeam = t => [0, 1, 2, 3, 4, 5].map(i => ({ hero: $(`#h${t}${i}`).value, gear: $(`#g${t}${i}`).value || null })).filter(m => m.hero);
 function readSetup() { const mode = document.querySelector('input[name=mode]:checked').value; return { seed: Math.abs(parseInt($('#seed').value, 10)) || 0, mode, training: mode === 'train', A: readTeam('A'), B: readTeam('B') }; }
 function writeSetup(s) { document.querySelector(`input[name=mode][value=${['pve', 'pvp', 'train'].includes(s.mode) ? s.mode : 'pve'}]`).checked = true; $('#seed').value = s.seed; fill('A', s.A); fill('B', s.B); }
 document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => {
@@ -613,11 +621,16 @@ function newBattle(su, replay = []) {
 }
 
 // Bảng luật, sinh từ data
-const TGT = { layered: 'Đánh theo lớp: phải hạ Frontier trước.', penalty: `Chọn mục tiêu tự do, đánh Back khi Frontier còn người chỉ gây ${R.backPenalty * 100}% sát thương.`, free: 'Ám sát xuyên tuyến, 100% sát thương mọi hàng.' };
-$('#rules').innerHTML = `<h2>Luật chiến trường</h2><p class="wheel">Vòng khắc chế thuần chỉ số: Tanker › Warrior › Assassin › Archer / Mage › Tanker. Support điều phối máu, Mana và nhịp độ.</p>` +
-  Object.entries(D.classes).map(([k, c]) => `<div class="panel" style="border-top:3px solid ${CLS_COL[k]}"><b>${c.name}</b><p>${c.role}. ${TGT[c.target]}</p></div>`).join('') +
+const back = Math.round(R.backGuard * 100), backA = Math.round(R.backGuardAssassin * 100);
+const TGT = {
+  guard: 'Luôn đứng tiền tuyến và che hàng sau. Khi địch còn người che, chỉ với tới tiền tuyến của địch.',
+  front: `Luôn đứng tiền tuyến nhưng không che hàng sau. Đánh được mọi hàng; hàng sau đang được che vẫn nhận ${backA}%.`,
+  back: `Đứng hàng sau. Chọn mục tiêu tự do; hàng sau đang được che chỉ nhận ${back}%.`,
+};
+$('#rules').innerHTML = `<h2>Luật chiến trường</h2><p class="wheel">Vòng khắc chế thuần chỉ số: Tanker › Warrior › Assassin › Archer / Mage › Tanker. Healer giải hiệu ứng xấu, ban buff, điều phối máu và Mana.</p>` +
+  Object.entries(D.classes).map(([k, c]) => `<div class="panel" style="border-top:3px solid ${CLS_COL[k]}"><b>${c.name}</b><p>${c.role}. ${TGT[c.line]}</p></div>`).join('') +
   `<div class="panel"><b>Mana riêng & chiêu</b><p>Đầu mỗi lượt +${R.mpTurn} MP, đánh thường +${R.mpBasic} MP. Chi phí chiêu được gieo ngẫu nhiên ngay đầu lượt và hiện trên nút: xanh là rẻ, đỏ là đắt. Chiêu cuối cần đồng thời hồi chiêu = 0 và đủ MP.</p></div>` +
-  `<div class="panel"><b>Đội hình 2 lớp</b><p>Xếp bao nhiêu người vào Frontier / Back tùy ý. Back chỉ được che khi Frontier còn người; Frontier trống thì Back bị đôn lên. Khiên tồn tại ${R.shieldTurns} lượt.</p></div>` +
+  `<div class="panel"><b>Tiền tuyến & hàng sau</b><p>Hàng do class quyết định: Tanker/Warrior lên trước theo thứ tự ô, rồi Assassin, tối đa ${R.frontSlots} người. Ai thừa đứng sau làm dự bị và tự tiến lên khi tiền tuyến có người gục. Còn ít nhất một Tanker/Warrior đứng trước thì hàng sau chỉ nhận ${back}% sát thương (${backA}% từ Assassin); hết thì hàng sau hở hoàn toàn. Khiên tồn tại ${R.shieldTurns} lượt.</p></div>` +
   `<div class="panel" style="grid-column:1/-1"><b>Trang bị đột biến</b><p>${Object.values(D.gear).map(x => `<strong>${x.name}</strong>: ${x.desc}`).join('<br>')}</p></div>`;
 
 // Khởi động; giữ trận khi trang được nạp lại nóng (chỉ cần setup + danh sách action vì engine tất định)

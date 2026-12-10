@@ -5,28 +5,51 @@ const D = require('./data.js'), E = require('./engine.js')(D);
 const battle = (A, B, seed = 1, training = false) => { const s = E.create({ seed, A, B, training }); E.start(s); return s; };
 const F = (hero, gear) => ({ hero, row: 'front', gear }), Bk = (hero, gear) => ({ hero, row: 'back', gear });
 
-// 1. Chọn mục tiêu theo lớp + đôn hàng
+// 1. Xếp hàng theo class, không theo ô người chơi chọn: Tanker/Warrior/Assassin lên trước, còn lại ở sau
 {
-  const s = battle([F('crimson')], [F('knight'), Bk('bloodfire')]);
+  const s = battle([Bk('crimson')], [Bk('knight'), F('bloodfire'), F('twinblade')]);
+  const row = id => E.unit(s, id).row;
+  assert.deepStrictEqual(['A0', 'B0', 'B1', 'B2'].map(row), ['front', 'front', 'back', 'front']);
   s.cur = 'A0'; // ép tới lượt Warrior
-  assert.deepStrictEqual(E.legal(s, E.skillOf(s.units[0], 'cleave')), ['B0'], 'Warrior chỉ được đánh Frontier');
-  s.units[1].hp = 1; s.units[1].armor = 0; s.units[1].thorns = 0;
-  E.act(s, { skill: 'cleave', target: 'B0' });
-  assert.ok(s.units[1].dead);
-  assert.strictEqual(E.effRow(s, s.units[2]), 'front', 'Back bị đôn lên khi Frontier trống');
+  assert.deepStrictEqual(E.legal(s, E.skillOf(s.units[0], 'cleave')).sort(), ['B0', 'B2'], 'Warrior chỉ với tới tiền tuyến (cả Assassin)');
+  const kn = E.unit(s, 'B0'); kn.hp = 1; kn.armor = 0; kn.thorns = 0;
+  const ev = E.act(s, { skill: 'cleave', target: 'B0' });
+  assert.ok(kn.dead && ev.some(e => e.t === 'guard' && e.team === 'B' && !e.on), 'Mất Tanker/Warrior cuối → hết che');
+  assert.ok(!E.guarded(s, 'B') && E.legal(s, E.skillOf(s.units[0], 'cleave'), s.units[0]).includes('B1'), 'Assassin không che: hàng sau bị với tới');
 }
-// 2. Phạt xuyên tuyến: Archer −30% vào Back, Assassin 100%
+// 2. Tiền tuyến tối đa 3 chỗ; Tanker/Warrior dự bị lên thay khi có người gục (trước cả Assassin)
+{
+  const s = battle([F('twinblade')], [F('twinblade'), F('knight'), F('crimson'), F('knight'), F('crimson'), F('ranger')]);
+  const rows = () => s.units.filter(u => u.team === 'B').map(u => u.row[0]).join('');
+  assert.strictEqual(rows(), 'bfffbb', 'B1–B3 ở trước; B4 (Warrior) và Assassin B0 dự bị');
+  s.cur = 'A0';
+  const kn = E.unit(s, 'B1'); kn.hp = 1; kn.armor = 0; kn.thorns = 0;
+  const ev = E.act(s, { skill: 'slash', target: 'B1' });
+  assert.ok(ev.some(e => e.t === 'move' && e.u === 'B4' && e.row === 'front'), 'Warrior dự bị tiến lên');
+  assert.strictEqual(s.units.filter(u => u.team === 'B' && !u.dead && u.row === 'front').length, 3);
+  assert.strictEqual(E.unit(s, 'B0').row, 'back', 'Assassin vẫn đứng sau khi còn Tanker/Warrior dự bị');
+}
+// 3. Che chắn hàng sau: 70% sát thương, 90% với Assassin; không còn Tanker/Warrior thì 100%
 {
   const s = battle([F('ranger'), F('twinblade')], [F('knight'), Bk('bloodfire')]);
   const [ar, as, , mg] = s.units, fx = { type: 'phys', p: 1 };
   assert.strictEqual(E.calc(s, ar, mg, fx).pen, 0.7);
-  assert.strictEqual(E.calc(s, as, mg, fx).pen, 1);
-  assert.ok(E.legal(s, E.skillOf(as, 'slash'), as).includes('B1'), 'Assassin chọn được Back');
+  assert.strictEqual(E.calc(s, as, mg, fx).pen, 0.9);
+  assert.ok(E.legal(s, E.skillOf(as, 'slash'), as).includes('B1'), 'Assassin chọn được hàng sau');
+  const t = battle([F('ranger')], [F('twinblade'), F('twinblade'), F('bloodfire')]);
+  assert.strictEqual(E.calc(t, t.units[0], t.units[3], fx).pen, 1, 'Tiền tuyến toàn Assassin không che');
 }
-// 3. 0 Frontier ngay từ đầu → mọi người đều là Frontier
+// 3b. Mage gây debuff, Healer giải
 {
-  const s = battle([F('crimson')], [Bk('ranger'), Bk('bloodfire')]);
-  assert.deepStrictEqual(E.legal(s, E.skillOf(s.units[0], 'cleave'), s.units[0]).sort(), ['B0', 'B1']);
+  const s = battle([F('bloodfire'), F('saintess'), F('crimson')], [F('knight')]);
+  const [mg, hl, cr, kn] = s.units;
+  s.cur = 'A0'; mg.cd.curse = 0;
+  E.act(s, { skill: 'curse', target: 'B0' });
+  assert.ok(kn.buffs.some(b => b.stat === 'armor' && b.amt < 0), 'Mage Phá Giáp');
+  cr.buffs.push({ stat: 'atk', amt: -0.25, turns: 2 }, { stat: 'atk', amt: 0.2, turns: 2 });
+  s.cur = 'A1'; hl.cd.grace = 0;
+  E.act(s, { skill: 'grace', target: 'A2' });
+  assert.deepStrictEqual(cr.buffs.map(b => b.amt), [0.2], 'Healer giải debuff, giữ buff');
 }
 // 4. Khóa kép chiêu cuối + roll MP nằm trong khoảng + trang bị Mana
 {

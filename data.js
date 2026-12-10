@@ -1,18 +1,20 @@
 // data.js — Toàn bộ HeroConfig / SkillConfig / MutatedGearConfig. Thêm hero, chiêu, trang bị ở đây; engine không cần sửa.
 // Hiệu ứng chiêu (fx): dmg {type phys|magic, p, hits, to, critIfBack, lifesteal} · dot {kind, pct, turns} · heal {p | fromDmg}
-//   shield {pctHp} · taunt/stealth {turns} · buff {stat atk|armor, amt, turns} · mp {amt} · cleanse · revive {pct} · selfHp {pct}
+//   shield {pctHp} · taunt/stealth {turns} · buff {stat atk|armor, amt (âm = debuff), turns} · mp {amt} · cleanse (giải Độc/Chảy máu + debuff) · revive {pct} · selfHp {pct}
 // fx.to: target (mặc định) · self · allies · enemies · row · rowOthers · random
 const GAME_DATA = {
-  rules: { mpMax: 100, mpStart: 30, mpTurn: 10, mpBasic: 20, backPenalty: 0.7, shieldTurns: 2 },
+  // frontSlots: số chỗ ở tiền tuyến · backGuard: hàng sau chỉ nhận 70% sát thương khi tiền tuyến còn Tanker/Warrior (90% nếu bị Assassin đánh)
+  rules: { mpMax: 100, mpStart: 30, mpTurn: 10, mpBasic: 20, frontSlots: 3, backGuard: 0.7, backGuardAssassin: 0.9, shieldTurns: 2 },
 
-  // target: layered = phải đánh Frontier trước · penalty = tự do nhưng bị phạt khi đánh Back · free = tự do 100%
+  // line: guard = luôn đứng tiền tuyến và che hàng sau (chỉ đánh được tiền tuyến khi địch còn người che)
+  //       front = đứng tiền tuyến sau guard, không che · back = hàng sau
   classes: {
-    tanker:   { name: 'Tanker',   target: 'layered', melee: true, role: 'Máu & giáp cực dày, phản đòn cận chiến, khiêu khích' },
-    warrior:  { name: 'Warrior',  target: 'layered', melee: true, role: 'Giáp ổn định, sát thương duy trì, khắc Assassin' },
-    assassin: { name: 'Assassin', target: 'free',    melee: true, role: 'Chí mạng cực đại, 0% xuyên giáp, đánh xuyên tuyến không bị phạt' },
-    archer:   { name: 'Archer',   target: 'penalty', role: 'Xuyên giáp cao + Độc theo % máu, chuyên trị Tanker' },
-    mage:     { name: 'Mage',     target: 'penalty', role: 'Sát thương phép bỏ qua giáp vật lý, chuyên trị Tanker' },
-    support:  { name: 'Support',  target: 'penalty', role: 'Hồi máu, giải độc, bơm Mana, hồi sinh' },
+    tanker:   { name: 'Tanker',   line: 'guard', melee: true, role: 'Giữ tiền tuyến: máu & giáp cực dày, phản đòn cận chiến, khiêu khích' },
+    warrior:  { name: 'Warrior',  line: 'guard', melee: true, role: 'Lai Tanker và Assassin: khá bền, sát thương khá; cũng giữ tiền tuyến' },
+    assassin: { name: 'Assassin', line: 'front', melee: true, role: 'Chí mạng cực đại, 0% xuyên giáp; đánh được hàng sau' },
+    archer:   { name: 'Archer',   line: 'back', role: 'Xuyên giáp cao + Độc theo % máu, chuyên trị Tanker' },
+    mage:     { name: 'Mage',     line: 'back', role: 'Phép bỏ qua giáp vật lý, chuyên gây hiệu ứng xấu: phá giáp, suy yếu' },
+    support:  { name: 'Healer',   line: 'back', role: 'Hồi máu, giải hiệu ứng xấu, ban buff, bơm Mana, hồi sinh' },
   },
 
   heroes: {
@@ -72,11 +74,12 @@ const GAME_DATA = {
       stats: { hp: 820, atk: 40, mag: 140, armor: 35, res: 35, pen: 0, crit: 0.1, critDmg: 1.5, spd: 100 },
       skills: [
         { id: 'ember', name: 'Huyết Cầu', kind: 'basic', target: 'enemy', fx: [{ t: 'dmg', type: 'magic', p: 0.9 }] },
-        { id: 'leech', name: 'Hỏa Cầu Hấp Huyết', kind: 'skill', mp: [25, 40], cd: 1, target: 'enemy',
-          desc: '135% phép, hút 40% sát thương thành máu.', fx: [{ t: 'dmg', type: 'magic', p: 1.35, lifesteal: 0.4 }] },
+        { id: 'curse', name: 'Huyết Chú Phá Giáp', kind: 'skill', mp: [25, 40], cd: 1, target: 'enemy',
+          desc: '125% phép, hút 25% thành máu; Phá Giáp −35% giáp 2 lượt.',
+          fx: [{ t: 'dmg', type: 'magic', p: 1.25, lifesteal: 0.25 }, { t: 'buff', stat: 'armor', amt: -0.35, turns: 2 }] },
         { id: 'meteor', name: 'Thiên Thạch Huyết', kind: 'ult', mp: [55, 75], cd: 3, startCd: 2, target: 'enemies',
-          desc: 'Hiến 15% máu hiện tại: 100% phép toàn địch, hồi cho cả đội 30% tổng sát thương gây ra.',
-          fx: [{ t: 'selfHp', pct: 0.15 }, { t: 'dmg', type: 'magic', p: 1 }, { t: 'heal', fromDmg: 0.3, to: 'allies' }] },
+          desc: 'Hiến 15% máu hiện tại: 100% phép toàn địch, Suy Yếu −25% công 2 lượt.',
+          fx: [{ t: 'selfHp', pct: 0.15 }, { t: 'dmg', type: 'magic', p: 1 }, { t: 'buff', stat: 'atk', amt: -0.25, turns: 2 }] },
       ],
     },
     saintess: {
@@ -85,11 +88,11 @@ const GAME_DATA = {
       skills: [
         { id: 'ray', name: 'Tia Sáng', kind: 'basic', target: 'enemy', fx: [{ t: 'dmg', type: 'magic', p: 0.7 }] },
         { id: 'grace', name: 'Thánh Ân', kind: 'skill', mp: [20, 35], cd: 1, target: 'ally',
-          desc: 'Hồi 150% phép, giải Độc/Chảy máu, bơm 30 MP.',
+          desc: 'Hồi 150% phép, giải mọi hiệu ứng xấu, bơm 30 MP.',
           fx: [{ t: 'heal', p: 1.5 }, { t: 'cleanse' }, { t: 'mp', amt: 30 }] },
         { id: 'dawn', name: 'Phục Sinh Quang Minh', kind: 'ult', mp: [60, 80], cd: 4, startCd: 2, target: 'allyAny',
-          desc: 'Hồi sinh đồng minh (40% máu); cả đội hồi 80% phép, +20% công 2 lượt.',
-          fx: [{ t: 'revive', pct: 0.4 }, { t: 'heal', p: 0.8, to: 'allies' }, { t: 'buff', stat: 'atk', amt: 0.2, turns: 2, to: 'allies' }] },
+          desc: 'Hồi sinh đồng minh (40% máu); cả đội hồi 80% phép, được giải hiệu ứng xấu, +20% công 2 lượt.',
+          fx: [{ t: 'revive', pct: 0.4 }, { t: 'heal', p: 0.8, to: 'allies' }, { t: 'cleanse', to: 'allies' }, { t: 'buff', stat: 'atk', amt: 0.2, turns: 2, to: 'allies' }] },
       ],
     },
   },
@@ -98,8 +101,8 @@ const GAME_DATA = {
   gear: {
     stable_ring:  { name: 'Nhẫn Ổn Định', desc: 'Chi phí MP luôn khóa ở mức Min.', mods: { costMode: 'min' } },
     chaos_dice:   { name: 'Xúc Xắc Hỗn Mang', desc: 'Biên độ MP nới ×0.5–×1.4; roll trúng 1/3 thấp: +35% sát thương.', mods: { costWiden: [0.5, 1.4], lowRollBonus: 0.35 } },
-    venom_quiver: { name: 'Ống Tên Độc Tố', desc: 'Không bị phạt xuyên tuyến khi đánh mục tiêu đang trúng Độc.', mods: { noPenaltyIfPoisoned: true } },
-    rear_bulwark: { name: 'Giáp Hộ Vệ Hậu Tuyến', desc: 'Khi đứng ở Back: đồng minh hàng Back nhận ít hơn 30% sát thương từ Assassin.', mods: { guardBackVsAssassin: 0.3 } },
+    venom_quiver: { name: 'Ống Tên Độc Tố', desc: 'Bỏ qua che chắn hàng sau khi đánh mục tiêu đang trúng Độc.', mods: { noPenaltyIfPoisoned: true } },
+    rear_bulwark: { name: 'Giáp Hộ Vệ Hậu Tuyến', desc: 'Khi đứng hàng sau: đồng minh hàng sau nhận ít hơn 30% sát thương từ Assassin.', mods: { guardBackVsAssassin: 0.3 } },
     blood_core:   { name: 'Lõi Chuyển Hóa', desc: '30% sát thương gây ra thành Lá chắn; đổi lại −15% sát thương.', mods: { dmgToShield: 0.3, dmgMult: 0.85 } },
     plague_bloom: { name: 'Dịch Hạch Lan', desc: 'Độc/Chảy máu lây 50% sang đồng đội cùng hàng của mục tiêu.', mods: { dotSpread: 0.5 } },
     split_sigil:  { name: 'Ấn Phân Tán', desc: 'Chiêu đơn thể (không phải đánh thường) đánh cả hàng mục tiêu × 60%; +10 MP.', mods: { split: 0.6, splitMp: 10 } },

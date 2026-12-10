@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lời Thề Tiền Tuyến</title>
-<meta name="claude:search" content="Prototype game chiến thuật theo lượt fantasy trung cổ, đồ họa pixel art. Người chơi xếp đội hình hai lớp Frontier và Back, chọn chiêu có chi phí Mana ngẫu nhiên và mục tiêu trên chiến trường hoàng hôn. Có sáu class khắc chế nhau theo chỉ số, trang bị đột biến, Sàn Đấu Tập với hình rơm, PvE, PvP hai người trên một máy, slow-motion và nhật ký sát thương. Giống tactical RPG kiểu Battleheart.">
+<meta name="claude:search" content="Prototype game chiến thuật theo lượt fantasy trung cổ, đồ họa pixel art. Tanker và Warrior tự đứng tiền tuyến che hàng sau, dự bị lên thay khi có người gục; người chơi chọn chiêu có chi phí Mana ngẫu nhiên và mục tiêu trên chiến trường hoàng hôn. Có sáu class khắc chế nhau theo chỉ số, trang bị đột biến, Sàn Đấu Tập với hình rơm, PvE, PvP hai người trên một máy, slow-motion và nhật ký sát thương. Giống tactical RPG kiểu Battleheart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
@@ -81,7 +81,7 @@ input[type=number]{width:7em}
 .team h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .team h3 select{font-size:14px;min-height:34px;max-width:70%}
 .team.A h3{color:var(--teamA)}.team.B h3{color:var(--teamB)}
-.slot{display:grid;grid-template-columns:minmax(0,1.3fr) 5.6em minmax(0,1.2fr);gap:4px;margin-bottom:4px}
+.slot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr);gap:4px;margin-bottom:4px}
 .slot select{font-size:14px;padding:4px 6px;min-height:36px;width:100%}
 .go{min-height:44px;padding:8px 22px;background:var(--crim);border:2px solid #181418;border-radius:6px;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #181418}
 .go:hover{filter:brightness(1.15)}
@@ -101,7 +101,7 @@ input[type=number]{width:7em}
 .wheel{grid-column:1/-1;font-size:15px;color:#fff4e6}
 @media (max-width:820px){.lower{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.order{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:2px}}
-@media (max-width:600px){.hud{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:minmax(0,1fr) 5.4em;}.slot select:last-child{grid-column:1/-1}.sk .ds{display:none}.order{justify-content:flex-start}}
+@media (max-width:600px){.hud{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:minmax(0,1fr)}.sk .ds{display:none}.order{justify-content:flex-start}}
 </style>
 </head>
 <body>
