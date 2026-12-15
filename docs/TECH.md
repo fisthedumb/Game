@@ -1,7 +1,7 @@
 # Bộ công nghệ (Tech Stack) — chốt ở Phase 0
 
 > Đã kiểm tra ngày 2026-12-10.
-> - Godot 4.7.2 là bản ổn định mới nhất; 4.8 còn ở bản thử nghiệm (beta).
+> - Godot 4.7.2 là bản ổn định mới nhất; 4.8 còn ở bản thử nghiệm (beta). Ngày 2026-12-15 đã chạy thật Godot 4.7.2 không giao diện trong môi trường làm việc: bộ chạy test, đọc JSON, Resource có kiểu, đóng gói `.pck`.
 > - Unity Personal miễn phí khi doanh thu cộng vốn huy động dưới 200 000 USD/năm.
 > - Gặp con số nào lệch với trang chính thức thì tin trang chính thức và sửa lại file này.
 
@@ -97,7 +97,7 @@ Nếu đổi, phần thiết kế ([GDD](GDD.md), [ARCHITECTURE](ARCHITECTURE.md
 | Debugger (bảng dưới editor) | Khi có lỗi | Breakpoint, chạy từng bước, xem biến. Thẻ *Remote* xem cây node đang chạy |
 | Profiler | Phase 10, hoặc khi giật | Thời gian chạy từng hàm. *Visual Profiler*: thời gian CPU/GPU mỗi khung hình |
 | Monitors | Phase 10 | FPS, RAM, số object, **orphan nodes** — node bị bỏ quên không giải phóng, dấu hiệu rò bộ nhớ |
-| Bộ chạy test | Mỗi lần sửa logic | `godot --headless --path game -s res://tests/run_tests.gd`. Trả mã lỗi khác 0 khi có test hỏng, nên dùng được với CI |
+| Bộ chạy test | Mỗi lần sửa logic | `godot --headless --path game -s res://tests/run_tests.gd` (lần đầu chạy `--import` trước). Trả mã lỗi khác 0 khi có test hỏng, nên dùng được với CI |
 
 **Vì sao không dùng thư viện test GUT hay gdUnit4?** Bộ chạy test tự viết khoảng 40 dòng là đủ: test chỉ là các hàm `test_*` gọi `check(điều_kiện, "mô tả")`. Bớt một thứ phải cài và cập nhật theo phiên bản Godot. Khi nào cần giao diện test hoặc mock thì chuyển sang GUT.
 

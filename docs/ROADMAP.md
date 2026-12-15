@@ -97,7 +97,7 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 3. Kiểm tra giấy phép gói Tiny RPG trên trang bạn đã tải về: có cho dùng thương mại không, có cấm đăng file gốc công khai không.
 4. Chọn repo công khai hay riêng tư.
 5. Ghi lại cấu hình máy bạn: Windows mấy, card đồ họa gì. Renderer Compatibility cần OpenGL 3.3 — gần như mọi máy từ 2012 trở đi đều có.
-6. Cho phép mình tải và chạy Godot không giao diện trong môi trường làm việc, để mình tự kiểm thử code.
+6. ✅ Cho phép mình tải và chạy Godot không giao diện trong môi trường làm việc (đã cho phép 2026-12-15, Godot 4.7.2 chạy được).
 
 ④ **File:** `docs/*.md` (đã có). Quyết định được ghi thẳng vào bảng dưới.
 
@@ -183,17 +183,24 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 
 ⑦ **Code mẫu:**
 ```gdscript
-# tests/run_tests.gd — chạy: godot --headless --path game -s res://tests/run_tests.gd
+# tests/run_tests.gd — đã chạy thử trên Godot 4.7.2
+# Lần đầu, hoặc sau khi thêm class_name mới:  godot --headless --path game --import
+# Chạy test:                                   godot --headless --path game -s res://tests/run_tests.gd
 extends SceneTree
 var failed := 0
 func _initialize() -> void:
     for f in DirAccess.get_files_at("res://tests"):
-        if f.begins_with("test_") and f.ends_with(".gd"):
-            var t: Object = load("res://tests/" + f).new()
-            t.set("runner", self)
-            for m in t.get_method_list():
-                if m["name"].begins_with("test_"):
-                    t.call(m["name"])
+        if not (f.begins_with("test_") and f.ends_with(".gd")):
+            continue
+        var script := load("res://tests/" + f) as Script
+        if script == null or not script.can_instantiate():   # lỗi cú pháp: báo hỏng, không treo
+            check(false, f + " không biên dịch được")
+            continue
+        var t: Object = script.new()
+        t.set("runner", self)
+        for m in t.get_method_list():
+            if m["name"].begins_with("test_"):
+                t.call(m["name"])
     print("FAILED: %d" % failed if failed else "OK")
     quit(1 if failed else 0)
 func check(ok: bool, what: String) -> void:
@@ -208,6 +215,7 @@ func check(ok: bool, what: String) -> void:
 - Mở nhầm thư mục gốc repo thay vì `game/`.
 - Quên tải export template.
 - Đường dẫn có dấu tiếng Việt hoặc khoảng trắng gây lỗi công cụ dòng lệnh.
+- Chạy test khi chưa `--import`: Godot chưa biết các `class_name`, file test không biên dịch được. Bản cũ của bộ chạy test còn treo luôn ở chỗ này — đã sửa ở bản trên.
 
 ⑨ **Test:**
 - Chạy game: màn Title phóng đúng bội số nguyên, chữ sắc nét.
@@ -223,7 +231,7 @@ func check(ok: bool, what: String) -> void:
 *~2 tuần*
 
 ① **Mục tiêu:**
-- Có đủ lớp Data: các Resource định nghĩa, danh mục, `DB` nạp và kiểm tra dữ liệu.
+- Có đủ lớp Data: các Resource định nghĩa, `DB` quét thư mục `content/` để nạp và kiểm tra dữ liệu.
 - Có `StatBlock`, `StatCalc`, `PlayerProfile`, `HeroState`.
 - 6 hero của prototype đã thành file `.tres`.
 
@@ -233,12 +241,11 @@ func check(ok: bool, what: String) -> void:
 - Inspector.
 
 ③ **Việc:**
-1. Viết các file trong `src/defs/` cho class, chỉ số, chiêu, hero, luật, danh mục. `Effect` lúc này chỉ có khung.
+1. Viết các file trong `src/defs/` cho class, chỉ số, chiêu, hero, luật. `Effect` lúc này chỉ có khung.
 2. `DB.load()` cùng các bước kiểm tra.
 3. Script `tools/` chuyển `data.js` thành `.tres`, kèm test so sánh từng con số.
 4. **Bạn tự tay** tạo hero thứ 7 trong Inspector để học cách làm.
 5. `StatCalc`, `HeroState`, `PlayerProfile.new_game()`.
-6. Kiểm tra lại cách danh mục hoạt động trong bản xuất.
 
 ④ **File:**
 - `src/defs/*.gd`
@@ -246,7 +253,7 @@ func check(ok: bool, what: String) -> void:
 - `content/**/*.tres`
 - `tests/test_data.gd`, `tests/test_stats.gd`
 
-⑤ **Dữ liệu:** `HeroData`, `ClassData`, `StatBlock`, `SkillData`, `RulesData`, `Catalog`, `PlayerProfile`.
+⑤ **Dữ liệu:** `HeroData`, `ClassData`, `StatBlock`, `SkillData`, `RulesData`, `PlayerProfile`.
 
 ⑥ **Phụ thuộc:** Phase 1.
 
@@ -259,7 +266,7 @@ func check(ok: bool, what: String) -> void:
 - Mảng không ghi kiểu nên Inspector không cho chọn loại.
 
 ⑨ **Test:**
-- Danh mục nạp đủ hero; id không trùng; chiêu nào cũng có effect.
+- `DB` nạp đủ hero; id không trùng; chiêu nào cũng có effect.
 - Chỉ số ở cấp 1 = chỉ số gốc; ở cấp 10 = gốc × 1,72.
 - Sửa bản sao của hồ sơ không làm thay đổi bản gốc.
 

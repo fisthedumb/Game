@@ -53,7 +53,7 @@ flowchart TB
     SAVE[SaveSystem]
   end
   subgraph D[Data]
-    DB[(DB autoload ← catalog.tres)]
+    DB[(DB autoload ← content/**/*.tres)]
     PROF[(PlayerProfile)]
   end
   EV{{Events autoload<br/>signal toàn cục}}
@@ -146,7 +146,7 @@ Mỗi hệ thống ghi đủ: **Nhiệm vụ · Phụ thuộc · Thành phần �
 | `formation.gd` | Luật tiền tuyến: `form()`, `regroup()`, `guarded()`, `cover()` |
 | `targeting.gd` | Mục tiêu hợp lệ: tàng hình → luật tiền tuyến → khiêu khích |
 | `damage.gd` | Công thức ở [GDD §7.5](GDD.md#75-công-thức-sát-thương-giữ-từ-prototype) |
-| `rng.gd` | mulberry32 — cùng thuật toán với prototype nên đối chiếu được kết quả |
+| `rng.gd` | mulberry32 — cùng thuật toán với prototype nên đối chiếu được kết quả (đã thử: seed 12345 cho 5 số đầu khớp từng chữ số với bản JS) |
 
 - **Giao tiếp:** không có signal. Gọi hàm và nhận lại `Array[Dictionary]` sự kiện.
 - **Vào/Ra:** `BattleSetup` (đội, các đợt địch, seed, luật) + chuỗi `BattleAction` → sự kiện + `BattleResult` (thắng/thua, số vòng, ai đã gục, sao).
@@ -281,9 +281,11 @@ Mỗi hệ thống ghi đủ: **Nhiệm vụ · Phụ thuộc · Thành phần �
 
 ### 3.15 Quản lý dữ liệu và tài nguyên (Resource/Data Management)
 - **Thành phần:**
-  - `Catalog` (Resource) liệt kê **mọi** định nghĩa: `heroes`, `classes`, `skills`, `enemies`, `items`, `stages`, `quests`, `rules`.
-  - `DB` autoload nạp `content/catalog.tres` và dựng các bảng tra `{id: def}`.
-- **Vì sao dùng danh mục thay vì quét thư mục:** khi xuất game, Godot đổi tên `.tres` (thêm đuôi `.remap`), nên quét thư mục dễ thiếu file. Danh mục là danh sách rõ ràng, test được. Sẽ kiểm chứng lại ở Phase 2.
+  - `DB` autoload quét từng thư mục `content/heroes/`, `content/skills/`… bằng **`ResourceLoader.list_directory()`**, nạp từng file và dựng các bảng tra `{id: def}`.
+  - Thêm nội dung chỉ cần thả file `.tres` vào đúng thư mục. Không có file danh sách nào phải cập nhật tay.
+- **Vì sao `list_directory` mà không phải `DirAccess.get_files_at`:** đã chạy thử trên Godot 4.7.2 với bản đóng gói `.pck` (giống bản phát hành).
+  - `DirAccess.get_files_at` trả về `knight.tres.remap`.
+  - `ResourceLoader.list_directory` trả về đúng `knight.tres` và nạp được.
 - **Kiểm tra lúc khởi động (và trong test):** id không trùng; mọi tham chiếu tồn tại; chiêu nào cũng có ít nhất một effect; màn nào cũng có ít nhất một đợt địch; hệ số không âm.
 - **Tránh:** **sửa Resource dùng chung lúc chạy.** `BattleUnit` copy chỉ số ra biến riêng; cần sửa Resource thì `duplicate()` trước. Đường dẫn file viết cứng trong code — chỉ dùng id.
 
@@ -382,7 +384,7 @@ Game/                              ← repo
    │  ├─ autoload/   game.gd · db.gd · events.gd · audio.gd
    │  ├─ defs/       hero_data.gd · class_data.gd · stat_block.gd · skill_data.gd · passive_data.gd
    │  │              enemy_data.gd · boss_phase.gd · ai_profile.gd · item_data.gd · stage_data.gd
-   │  │              wave_data.gd · quest_data.gd · rules_data.gd · catalog.gd
+   │  │              wave_data.gd · quest_data.gd · rules_data.gd
    │  ├─ core/
    │  │  ├─ battle/  battle.gd · battle_state.gd · battle_unit.gd · turn_order.gd · formation.gd
    │  │  │           targeting.gd · damage.gd · rng.gd · battle_action.gd
@@ -391,7 +393,7 @@ Game/                              ← repo
    │  ├─ meta/       player_profile.gd · hero_state.gd · stat_calc.gd · inventory.gd · party.gd
    │  │              progression.gd · rewards.gd · quest_tracker.gd
    │  └─ save/       save_system.gd · migrations.gd
-   ├─ content/       catalog.tres · rules.tres · audio_catalog.tres
+   ├─ content/       rules.tres · audio_catalog.tres
    │                 classes/ · heroes/ · skills/ · enemies/ · items/ · stages/ · quests/
    ├─ scenes/
    │  ├─ main/       main.tscn (ScreenHost + Fade)
