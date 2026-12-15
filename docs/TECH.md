@@ -192,5 +192,5 @@ Một ngày làm việc điển hình:
 | SpriteRenderer | `Sprite2D` / `AnimatedSprite2D` | |
 | Canvas + uGUI | Node `Control` + Container + Theme | |
 | PlayerPrefs | `ConfigFile` (cài đặt), `FileAccess` + JSON (file lưu) | |
-| `Application.persistentDataPath` | `user://` | Trên Windows: `%APPDATA%\Godot\app_userdata\<tên dự án>` |
+| `Application.persistentDataPath` | `user://` | Project này: `%APPDATA%\LoiTheTienTuyen` trên Windows (đặt bằng `use_custom_user_dir` để đường dẫn không có dấu tiếng Việt) |
 | Package Manager / Asset Store | AssetLib (tab trong editor) / thư mục `addons/` | |

@@ -126,16 +126,16 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 
 | # | Quyết định | Mặc định | Trạng thái |
 |---|---|---|---|
-| D1 | Engine | Godot 4.7, bản Standard, GDScript, renderer Compatibility | Chờ xác nhận |
-| D2 | Tên game tạm | Lời Thề Tiền Tuyến | Chờ xác nhận |
-| D3 | Số người trong đội | 5 (tiền tuyến tối đa 3); địch 1–6 mỗi đợt | Chờ xác nhận |
-| D4 | Cách mở hero | Không gacha; thưởng khi qua màn (MVP), mảnh hồn (sau) | Chờ xác nhận |
-| D5 | Hành động mới | Thêm Phòng thủ, Vật phẩm (tối đa 3 lần/trận), Choáng, Né, Kháng hiệu ứng | Chờ xác nhận |
-| D6 | Cơ chế riêng của Warrior | "Chặn Đòn": đỡ 60% đòn Assassin đánh vào hàng sau, phản công 50%, 1 lần mỗi vòng | Chờ xác nhận |
-| D7 | Phạm vi MVP | 6 hero, 10 màn, 1 Boss, 1 hồ sơ lưu, bản Windows | Chờ xác nhận |
-| D8 | Nguồn art | Tiny RPG (nếu giấy phép cho phép) + PVFX (CC0); còn thiếu thì mua thêm hoặc tự vẽ | Chờ kiểm tra giấy phép |
-| D9 | Repo | Riêng tư nếu dùng tài nguyên mua; công khai thì chỉ chứa code + tài nguyên CC0 | Chờ bạn chọn |
-| D10 | Bản prototype web | Chuyển vào `prototype/web/` làm tham chiếu luật; chế độ PvP 2 người giữ làm công cụ thử cân bằng | Chờ xác nhận |
+| D1 | Engine | Godot 4.7, bản Standard, GDScript, renderer Compatibility | ✅ Đã chốt 2026-12-15 |
+| D2 | Tên game tạm | Lời Thề Tiền Tuyến | ✅ Đã chốt 2026-12-15 |
+| D3 | Số người trong đội | 5 (tiền tuyến tối đa 3); địch 1–6 mỗi đợt | ✅ Đã chốt 2026-12-15 |
+| D4 | Cách mở hero | Không gacha; thưởng khi qua màn (MVP), mảnh hồn (sau) | ✅ Đã chốt 2026-12-15 |
+| D5 | Hành động mới | Thêm Phòng thủ, Vật phẩm (tối đa 3 lần/trận), Choáng, Né, Kháng hiệu ứng | ✅ Đã chốt 2026-12-15 |
+| D6 | Cơ chế riêng của Warrior | "Chặn Đòn": đỡ 60% đòn Assassin đánh vào hàng sau, phản công 50%, 1 lần mỗi vòng | ✅ Đã chốt 2026-12-15 |
+| D7 | Phạm vi MVP | 6 hero, 10 màn, 1 Boss, 1 hồ sơ lưu, bản Windows | ✅ Đã chốt 2026-12-15 |
+| D8 | Nguồn art | Tiny RPG (nếu giấy phép cho phép) + PVFX (CC0); còn thiếu thì mua thêm hoặc tự vẽ | ✅ Hướng đã chốt · ⏳ còn kiểm tra giấy phép Tiny RPG (chặn việc đưa art vào repo ở Phase 8, không chặn code) |
+| D9 | Repo | Riêng tư nếu dùng tài nguyên mua; công khai thì chỉ chứa code + tài nguyên CC0 | ✅ Đã chốt: repo giữ công khai, chỉ chứa code + CC0; chuyển riêng tư khi cần commit tài nguyên mua |
+| D10 | Bản prototype web | Chuyển vào `prototype/web/` làm tham chiếu luật; chế độ PvP 2 người giữ làm công cụ thử cân bằng | ✅ Đã chốt 2026-12-15 |
 
 ---
 
@@ -163,8 +163,8 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
    - Stretch Mode = `viewport`, Scale Mode = `integer`;
    - Default Texture Filter = `Nearest`;
    - bật cảnh báo cho code không ghi kiểu.
-5. Tạo cây thư mục như ARCHITECTURE §6.
-6. Tạo 4 autoload: các hàm chỉ có chữ ký và comment, chưa có nội dung.
+5. Tạo thư mục theo ARCHITECTURE §6. Thư mục nào có file đầu tiên thì mới tạo (Git không lưu thư mục rỗng).
+6. Autoload `Game` (chuyển màn hình). `DB`, `Events`, `Audio` tạo ở phase đầu tiên dùng tới chúng (2, 5, 8): tạo rỗng bây giờ thì sau này cũng phải sửa lại chữ ký hàm.
 7. `main.tscn` gồm ScreenHost + Fade; màn Title tạm với nút "Bắt đầu" dẫn sang màn Home tạm.
 8. `tests/run_tests.gd` + `tests/test_smoke.gd`.
 9. Cài Aseprite Wizard từ AssetLib; nhập thử một sprite.
@@ -172,7 +172,7 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 
 ④ **File:**
 - `game/project.godot`, `.gitattributes`, `.gitignore`
-- `src/autoload/{game,db,events,audio}.gd`
+- `src/autoload/game.gd`, `export_presets.cfg` (Windows, xuất ra `build/`)
 - `scenes/main/main.tscn` + `.gd`
 - `scenes/screens/title/*`, `scenes/screens/home/*`
 - `tests/run_tests.gd`, `tests/test_smoke.gd`
@@ -224,6 +224,13 @@ func check(ok: bool, what: String) -> void:
 - File `.exe` chạy trên máy bạn.
 
 ⑩ **DoD:** cả bốn mục test qua; commit lên GitHub; bạn tự tạo được một scene có một nút và một script.
+
+**Trạng thái (2026-12-15):**
+- ✅ Phần của Claude, đã kiểm thử trên Godot 4.7.2:
+  - Bước 2–8: project, màn Title/Home, bộ chạy test (12 kiểm tra; đã cố ý làm hỏng để thấy test bắt được lỗi).
+  - Chạy thật có đồ họa: hiện dần khi mở; bấm hai lần chỉ chuyển một lần; lớp phủ chặn chuột trong lúc chuyển.
+  - Preset Windows hợp lệ: đóng gói `.pck` và chạy được.
+- ⏳ Phần của bạn: bước 1, 9, 10, và bài tự tay làm.
 
 ---
 

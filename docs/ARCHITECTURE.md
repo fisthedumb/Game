@@ -81,7 +81,7 @@ flowchart TB
   EV -.-> SCR
 ```
 
-**Chỉ dùng 4 autoload (đối tượng toàn cục).** Mỗi autoload là một biến toàn cục, nên càng ít càng tốt.
+**Chỉ dùng 4 autoload (đối tượng toàn cục).** Mỗi autoload là một biến toàn cục, nên càng ít càng tốt. Mỗi cái được tạo ở phase đầu tiên cần tới nó: `Game` (Phase 1), `DB` (2), `Events` (5), `Audio` (8).
 
 | Autoload | Giữ gì |
 |---|---|
