@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://src/defs/stat_block.gd" id="1_5q1mw"]
+[ext_resource type="Resource" path="res://content/classes/archer.tres" id="2_g7tiq"]
+[ext_resource type="Script" path="res://src/defs/hero_data.gd" id="3_qcfv3"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="4_pwut0"]
+[ext_resource type="Resource" path="res://content/skills/shot.tres" id="5_j5o3o"]
+[ext_resource type="Resource" path="res://content/skills/venom.tres" id="6_mdgxd"]
+[ext_resource type="Resource" path="res://content/skills/rain.tres" id="7_hnput"]
+
+[sub_resource type="Resource" id="Resource_uo2vi"]
+script = ExtResource("1_5q1mw")
+hp = 860
+atk = 120
+armor = 40
+res = 25
+pen = 0.6
+crit = 0.2
+crit_dmg = 1.6
+spd = 105
+
+[resource]
+script = ExtResource("3_qcfv3")
+id = &"ranger"
+display_name = "Xạ Thủ Kiểm Lâm"
+short_name = "Kiểm Lâm"
+hero_class = ExtResource("2_g7tiq")
+base = SubResource("Resource_uo2vi")
+skills = Array[ExtResource("4_pwut0")]([ExtResource("5_j5o3o"), ExtResource("6_mdgxd"), ExtResource("7_hnput")])

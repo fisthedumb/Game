@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_ra2sx"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_agcad"]
+[ext_resource type="Script" path="res://src/core/effects/stealth_effect.gd" id="3_ocjwg"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="4_4tasi"]
+
+[sub_resource type="Resource" id="Resource_vbu8x"]
+script = ExtResource("2_agcad")
+power = 0.55
+hits = 5
+
+[sub_resource type="Resource" id="Resource_g1ll1"]
+script = ExtResource("3_ocjwg")
+to = 1
+
+[resource]
+script = ExtResource("4_4tasi")
+id = &"shadow"
+display_name = "Ảnh Phân Thân"
+description = "5 phân thân chém ngẫu nhiên × 55%, rồi tàng hình 1 vòng."
+kind = 2
+targeting = 5
+mp_cost = Vector2i(50, 70)
+cooldown = 4
+start_cooldown = 2
+unlock_level = 5
+effects = Array[ExtResource("1_ra2sx")]([SubResource("Resource_vbu8x"), SubResource("Resource_g1ll1")])

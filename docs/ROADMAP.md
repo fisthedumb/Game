@@ -233,12 +233,14 @@ func check(ok: bool, what: String) -> void:
 
 ⑩ **DoD:** cả bốn mục test qua; commit lên GitHub; bạn tự tạo được một scene có một nút và một script.
 
-**Trạng thái (2026-12-15):**
+**Trạng thái (2026-12-22): ✅ Phase 1 xong.**
 - ✅ Phần của Claude, đã kiểm thử trên Godot 4.7.2, chạy lại trên 4.8 (2026-12-22):
   - Bước 2–8: project, màn Title/Home, bộ chạy test (12 kiểm tra; đã cố ý làm hỏng để thấy test bắt được lỗi).
   - Chạy thật có đồ họa: hiện dần khi mở; bấm hai lần chỉ chuyển một lần; lớp phủ chặn chuột trong lúc chuyển.
   - Preset Windows hợp lệ: đóng gói `.pck` và chạy được.
-- ⏳ Phần của bạn: bước 1, 9, 10, và bài tự tay làm.
+- ✅ Phần của bạn (2026-12-22): cài Godot 4.8, F5 chạy, test `12 kiểm tra · OK` trên Windows, xuất và chạy được `.exe`.
+- ✅ Màn Cài đặt: bạn chọn để Claude làm thay (từ 2026-12-22 Claude làm toàn bộ; bạn chơi thử và ra quyết định). Test: 15 kiểm tra.
+- ⏭ Aseprite Wizard (bước 9) dời sang Phase 8.
 
 ---
 
@@ -259,7 +261,7 @@ func check(ok: bool, what: String) -> void:
 1. Viết các file trong `src/defs/` cho class, chỉ số, chiêu, hero, luật. `Effect` lúc này chỉ có khung.
 2. `DB.load()` cùng các bước kiểm tra.
 3. Script `tools/` chuyển `data.js` thành `.tres`, kèm test so sánh từng con số.
-4. **Bạn tự tay** tạo hero thứ 7 trong Inspector để học cách làm.
+4. ~~Bạn tự tay tạo hero thứ 7 trong Inspector~~ — bỏ, Claude làm toàn bộ (2026-12-22).
 5. `StatCalc`, `HeroState`, `PlayerProfile.new_game()`.
 
 ④ **File:**
@@ -286,6 +288,13 @@ func check(ok: bool, what: String) -> void:
 - Sửa bản sao của hồ sơ không làm thay đổi bản gốc.
 
 ⑩ **DoD:** test xanh; mở `.tres` trong Inspector thấy đủ dữ liệu; bạn tự thêm được một hero.
+
+**Trạng thái (2026-12-22): ✅ Phase 2 xong** — 128 kiểm tra xanh trên Godot 4.8.
+- `src/defs/` (StatBlock, ClassData, SkillData, HeroData, RulesData), `src/core/effects/` (Effect + 11 loại, mới có dữ liệu — `apply()` ở Phase 3), `src/meta/` (StatCalc, HeroState, PlayerProfile), autoload `DB`.
+- `content/`: 6 class, 6 hero, 18 chiêu, `rules.tres` — sinh bằng `tools/import_prototype.gd` từ `tests/golden/prototype_data.json` (chụp từ `data.js`).
+- Đã thử làm hỏng dữ liệu (đổi máu, đổi % độc, trùng id, xóa effect): test bắt cả 4, chỉ đúng chỗ sai.
+- Bản đóng gói `.pck`: DB nạp đủ, không lỗi.
+- Quyết định nhỏ (đổi được trong `rules.tres` / `stat_calc.gd`): bắt đầu game với Khiên Thép + Kiểm Lâm + Thánh Nữ; chỉ hp/atk/mag/armor/res tăng theo cấp, còn tỉ lệ (xuyên giáp, chí mạng...) và SPD giữ nguyên.
 
 ---
 

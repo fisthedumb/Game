@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_cgv8m"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_cf3n4"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="3_iukby"]
+
+[sub_resource type="Resource" id="Resource_ttqd2"]
+script = ExtResource("2_cf3n4")
+power = 0.9
+magic = true
+
+[resource]
+script = ExtResource("3_iukby")
+id = &"ember"
+display_name = "Huyết Cầu"
+effects = Array[ExtResource("1_cgv8m")]([SubResource("Resource_ttqd2")])

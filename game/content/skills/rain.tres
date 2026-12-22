@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_w6dtb"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_w4tev"]
+[ext_resource type="Script" path="res://src/core/effects/dot_effect.gd" id="3_g4tgj"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="4_eximk"]
+
+[sub_resource type="Resource" id="Resource_oreik"]
+script = ExtResource("2_w4tev")
+power = 0.65
+
+[sub_resource type="Resource" id="Resource_rf6wg"]
+script = ExtResource("3_g4tgj")
+kind = 1
+pct = 0.04
+turns = 2
+
+[resource]
+script = ExtResource("4_eximk")
+id = &"rain"
+display_name = "Mưa Tên"
+description = "65% công lên toàn bộ địch + Chảy máu 4%/lượt trong 2 lượt."
+kind = 2
+targeting = 4
+mp_cost = Vector2i(50, 70)
+cooldown = 3
+start_cooldown = 2
+unlock_level = 5
+effects = Array[ExtResource("1_w6dtb")]([SubResource("Resource_oreik"), SubResource("Resource_rf6wg")])

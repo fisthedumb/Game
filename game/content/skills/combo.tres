@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_o260o"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_xbp8t"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="3_kq7ct"]
+
+[sub_resource type="Resource" id="Resource_nqxlf"]
+script = ExtResource("2_xbp8t")
+power = 0.55
+hits = 3
+
+[resource]
+script = ExtResource("3_kq7ct")
+id = &"combo"
+display_name = "Liên Trảm"
+description = "3 nhát × 55% công."
+kind = 1
+mp_cost = Vector2i(20, 35)
+cooldown = 1
+effects = Array[ExtResource("1_o260o")]([SubResource("Resource_nqxlf")])

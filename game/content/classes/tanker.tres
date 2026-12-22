@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://src/defs/class_data.gd" id="1_v2ivu"]
+
+[resource]
+script = ExtResource("1_v2ivu")
+id = &"tanker"
+display_name = "Tanker"
+line = 0
+melee = true
+role = "Giữ tiền tuyến: máu & giáp cực dày, phản đòn cận chiến, khiêu khích"

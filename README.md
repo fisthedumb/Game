@@ -2,7 +2,7 @@
 
 RPG chiến thuật theo lượt, pixel art 2D, làm bằng **Godot 4.8**.
 
-Thiết kế: [GDD](docs/GDD.md) · [Tech Stack](docs/TECH.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Cài đặt trên máy bạn](docs/SETUP.md). Đang ở **Phase 1**.
+Thiết kế: [GDD](docs/GDD.md) · [Tech Stack](docs/TECH.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Cài đặt trên máy bạn](docs/SETUP.md). Đang ở **Phase 3**.
 
 ## Chạy game
 

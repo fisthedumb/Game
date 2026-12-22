@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_dccb8"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_e1kma"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="3_r7wyb"]
+
+[sub_resource type="Resource" id="Resource_qbp4f"]
+script = ExtResource("2_e1kma")
+power = 1.6
+crit_if_back = true
+
+[resource]
+script = ExtResource("3_r7wyb")
+id = &"backstab"
+display_name = "Đâm Lén"
+description = "160% công; chí mạng 100% nếu mục tiêu đang ở Back."
+kind = 1
+mp_cost = Vector2i(25, 40)
+cooldown = 2
+effects = Array[ExtResource("1_dccb8")]([SubResource("Resource_qbp4f")])

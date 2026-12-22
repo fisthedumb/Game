@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://src/defs/stat_block.gd" id="1_2phvm"]
+[ext_resource type="Resource" path="res://content/classes/warrior.tres" id="2_qhh56"]
+[ext_resource type="Script" path="res://src/defs/hero_data.gd" id="3_raqus"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="4_fgneb"]
+[ext_resource type="Resource" path="res://content/skills/cleave.tres" id="5_taa2a"]
+[ext_resource type="Resource" path="res://content/skills/combo.tres" id="6_bkgk5"]
+[ext_resource type="Resource" path="res://content/skills/dive.tres" id="7_p7ldq"]
+
+[sub_resource type="Resource" id="Resource_at7yd"]
+script = ExtResource("1_2phvm")
+hp = 1200
+atk = 125
+armor = 100
+res = 30
+pen = 0.15
+crit = 0.15
+crit_dmg = 1.6
+spd = 95
+
+[resource]
+script = ExtResource("3_raqus")
+id = &"crimson"
+display_name = "Chiến Binh Đại Kiếm Đỏ Thẫm"
+short_name = "Đại Kiếm"
+hero_class = ExtResource("2_qhh56")
+base = SubResource("Resource_at7yd")
+skills = Array[ExtResource("4_fgneb")]([ExtResource("5_taa2a"), ExtResource("6_bkgk5"), ExtResource("7_p7ldq")])

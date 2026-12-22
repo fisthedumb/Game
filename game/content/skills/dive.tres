@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_n4odb"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_esuhu"]
+[ext_resource type="Script" path="res://src/core/effects/shield_effect.gd" id="3_n8hba"]
+[ext_resource type="Script" path="res://src/core/effects/buff_effect.gd" id="4_p4nl8"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="5_g0wyt"]
+
+[sub_resource type="Resource" id="Resource_e3e51"]
+script = ExtResource("2_esuhu")
+power = 1.7
+
+[sub_resource type="Resource" id="Resource_ynwg8"]
+script = ExtResource("2_esuhu")
+power = 0.45
+to = 5
+
+[sub_resource type="Resource" id="Resource_qldrq"]
+script = ExtResource("3_n8hba")
+pct_hp = 0.1
+to = 1
+
+[sub_resource type="Resource" id="Resource_3dm86"]
+script = ExtResource("4_p4nl8")
+stat = 1
+amount = 0.3
+turns = 2
+to = 1
+
+[resource]
+script = ExtResource("5_g0wyt")
+id = &"dive"
+display_name = "Giáng Kiếm"
+description = "Nhảy giáng 170% + sóng địa chấn 45% cả hàng. Đánh đổi hệ số lấy khiên 10% máu & +30% giáp."
+kind = 2
+mp_cost = Vector2i(50, 70)
+cooldown = 3
+start_cooldown = 2
+unlock_level = 5
+effects = Array[ExtResource("1_n4odb")]([SubResource("Resource_e3e51"), SubResource("Resource_ynwg8"), SubResource("Resource_qldrq"), SubResource("Resource_3dm86")])

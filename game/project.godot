@@ -13,6 +13,7 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]
 
+DB="*res://src/autoload/db.gd"
 Game="*res://src/autoload/game.gd"
 
 [debug]

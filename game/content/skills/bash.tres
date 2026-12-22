@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_8goh4"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_7ut84"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="3_33lor"]
+
+[sub_resource type="Resource" id="Resource_72a74"]
+script = ExtResource("2_7ut84")
+
+[resource]
+script = ExtResource("3_33lor")
+id = &"bash"
+display_name = "Chùy Đập"
+effects = Array[ExtResource("1_8goh4")]([SubResource("Resource_72a74")])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RulesData" format=3]
+
+[ext_resource type="Script" path="res://src/defs/rules_data.gd" id="1_w2y28"]
+[ext_resource type="Script" path="res://src/defs/hero_data.gd" id="2_4b6ks"]
+[ext_resource type="Resource" path="res://content/heroes/knight.tres" id="3_x8b5n"]
+[ext_resource type="Resource" path="res://content/heroes/ranger.tres" id="4_7nlmg"]
+[ext_resource type="Resource" path="res://content/heroes/saintess.tres" id="5_8y1be"]
+
+[resource]
+script = ExtResource("1_w2y28")
+start_heroes = Array[ExtResource("2_4b6ks")]([ExtResource("3_x8b5n"), ExtResource("4_7nlmg"), ExtResource("5_8y1be")])

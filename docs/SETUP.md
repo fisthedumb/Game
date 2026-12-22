@@ -79,7 +79,7 @@ Dấu `&` là cú pháp PowerShell để chạy file có đường dẫn trong n
 
 **Kết quả đúng:** game chạy giống lúc nhấn F5. Thư mục `build` không được đưa lên GitHub.
 
-## F. Bài tự làm: màn Cài đặt tạm
+## F. Bài tự làm: màn Cài đặt tạm (không bắt buộc — Claude đã làm sẵn)
 
 Mục tiêu: màn Tiêu đề có nút **Cài đặt** dẫn sang màn mới; màn đó có nút **Quay lại**.
 

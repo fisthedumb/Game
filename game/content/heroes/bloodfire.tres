@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://src/defs/stat_block.gd" id="1_yujws"]
+[ext_resource type="Resource" path="res://content/classes/mage.tres" id="2_w4luf"]
+[ext_resource type="Script" path="res://src/defs/hero_data.gd" id="3_pskgf"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="4_k47em"]
+[ext_resource type="Resource" path="res://content/skills/ember.tres" id="5_i1ier"]
+[ext_resource type="Resource" path="res://content/skills/curse.tres" id="6_wy314"]
+[ext_resource type="Resource" path="res://content/skills/meteor.tres" id="7_5e3v7"]
+
+[sub_resource type="Resource" id="Resource_srh7g"]
+script = ExtResource("1_yujws")
+hp = 820
+atk = 40
+mag = 140
+armor = 35
+res = 35
+crit = 0.1
+spd = 100
+
+[resource]
+script = ExtResource("3_pskgf")
+id = &"bloodfire"
+display_name = "Huyết Hỏa Pháp Sư"
+short_name = "Huyết Hỏa"
+hero_class = ExtResource("2_w4luf")
+base = SubResource("Resource_srh7g")
+skills = Array[ExtResource("4_k47em")]([ExtResource("5_i1ier"), ExtResource("6_wy314"), ExtResource("7_5e3v7")])

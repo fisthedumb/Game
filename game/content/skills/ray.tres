@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_jxoym"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_angro"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="3_dce2k"]
+
+[sub_resource type="Resource" id="Resource_k0pj1"]
+script = ExtResource("2_angro")
+power = 0.7
+magic = true
+
+[resource]
+script = ExtResource("3_dce2k")
+id = &"ray"
+display_name = "Tia Sáng"
+effects = Array[ExtResource("1_jxoym")]([SubResource("Resource_k0pj1")])

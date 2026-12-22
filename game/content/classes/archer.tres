@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://src/defs/class_data.gd" id="1_anien"]
+
+[resource]
+script = ExtResource("1_anien")
+id = &"archer"
+display_name = "Archer"
+role = "Xuyên giáp cao + Độc theo % máu, chuyên trị Tanker"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_jcbnm"]
+[ext_resource type="Script" path="res://src/core/effects/heal_effect.gd" id="2_77mr1"]
+[ext_resource type="Script" path="res://src/core/effects/cleanse_effect.gd" id="3_5xqg7"]
+[ext_resource type="Script" path="res://src/core/effects/mana_effect.gd" id="4_m2vl1"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="5_asv0w"]
+
+[sub_resource type="Resource" id="Resource_v8hgp"]
+script = ExtResource("2_77mr1")
+power = 1.5
+
+[sub_resource type="Resource" id="Resource_ytrbp"]
+script = ExtResource("3_5xqg7")
+
+[sub_resource type="Resource" id="Resource_s8ntt"]
+script = ExtResource("4_m2vl1")
+amount = 30
+
+[resource]
+script = ExtResource("5_asv0w")
+id = &"grace"
+display_name = "Thánh Ân"
+description = "Hồi 150% phép, giải mọi hiệu ứng xấu, bơm 30 MP."
+kind = 1
+targeting = 1
+mp_cost = Vector2i(20, 35)
+cooldown = 1
+effects = Array[ExtResource("1_jcbnm")]([SubResource("Resource_v8hgp"), SubResource("Resource_ytrbp"), SubResource("Resource_s8ntt")])

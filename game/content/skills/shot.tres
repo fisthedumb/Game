@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_7lom4"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_oxy1r"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="3_444p5"]
+
+[sub_resource type="Resource" id="Resource_hv1ck"]
+script = ExtResource("2_oxy1r")
+
+[resource]
+script = ExtResource("3_444p5")
+id = &"shot"
+display_name = "Tên Xuyên Giáp"
+effects = Array[ExtResource("1_7lom4")]([SubResource("Resource_hv1ck")])

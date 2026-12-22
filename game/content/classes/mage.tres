@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ClassData" format=3]
+
+[ext_resource type="Script" path="res://src/defs/class_data.gd" id="1_uksuc"]
+
+[resource]
+script = ExtResource("1_uksuc")
+id = &"mage"
+display_name = "Mage"
+role = "Phép bỏ qua giáp vật lý, chuyên gây hiệu ứng xấu: phá giáp, suy yếu"

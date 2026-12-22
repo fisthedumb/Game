@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_7sm2n"]
+[ext_resource type="Script" path="res://src/core/effects/damage_effect.gd" id="2_31kkl"]
+[ext_resource type="Script" path="res://src/core/effects/dot_effect.gd" id="3_me1rj"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="4_rrrg1"]
+
+[sub_resource type="Resource" id="Resource_lh0ih"]
+script = ExtResource("2_31kkl")
+power = 0.9
+
+[sub_resource type="Resource" id="Resource_fdhlw"]
+script = ExtResource("3_me1rj")
+pct = 0.08
+turns = 3
+
+[resource]
+script = ExtResource("4_rrrg1")
+id = &"venom"
+display_name = "Tên Độc"
+description = "90% công + Độc 8% máu tối đa/lượt trong 3 lượt."
+kind = 1
+mp_cost = Vector2i(20, 35)
+cooldown = 1
+effects = Array[ExtResource("1_7sm2n")]([SubResource("Resource_lh0ih"), SubResource("Resource_fdhlw")])

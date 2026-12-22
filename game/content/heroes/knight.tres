@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://src/defs/stat_block.gd" id="1_g606o"]
+[ext_resource type="Resource" path="res://content/classes/tanker.tres" id="2_t3i2x"]
+[ext_resource type="Script" path="res://src/defs/hero_data.gd" id="3_6on38"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="4_8d3am"]
+[ext_resource type="Resource" path="res://content/skills/bash.tres" id="5_k47ja"]
+[ext_resource type="Resource" path="res://content/skills/taunt.tres" id="6_qdh4i"]
+[ext_resource type="Resource" path="res://content/skills/wall.tres" id="7_fenwf"]
+
+[sub_resource type="Resource" id="Resource_cpvk0"]
+script = ExtResource("1_g606o")
+hp = 1650
+atk = 80
+armor = 170
+res = 15
+crit = 0.05
+spd = 80
+thorns = 0.6
+
+[resource]
+script = ExtResource("3_6on38")
+id = &"knight"
+display_name = "Hiệp Sĩ Khiên Thép"
+short_name = "Khiên Thép"
+hero_class = ExtResource("2_t3i2x")
+base = SubResource("Resource_cpvk0")
+skills = Array[ExtResource("4_8d3am")]([ExtResource("5_k47ja"), ExtResource("6_qdh4i"), ExtResource("7_fenwf")])

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://src/core/effects/effect.gd" id="1_cw7e5"]
+[ext_resource type="Script" path="res://src/core/effects/shield_effect.gd" id="2_t205t"]
+[ext_resource type="Script" path="res://src/core/effects/taunt_effect.gd" id="3_pgfcp"]
+[ext_resource type="Script" path="res://src/defs/skill_data.gd" id="4_uw1h3"]
+
+[sub_resource type="Resource" id="Resource_0wf37"]
+script = ExtResource("2_t205t")
+pct_hp = 0.1
+to = 2
+
+[sub_resource type="Resource" id="Resource_bduid"]
+script = ExtResource("3_pgfcp")
+turns = 2
+
+[resource]
+script = ExtResource("4_uw1h3")
+id = &"wall"
+display_name = "Tường Thành Thép"
+description = "Cả đội nhận khiên 10% máu tối đa của Hiệp Sĩ, khiêu khích 2 vòng."
+kind = 2
+targeting = 3
+mp_cost = Vector2i(45, 60)
+cooldown = 4
+start_cooldown = 2
+unlock_level = 5
+effects = Array[ExtResource("1_cw7e5")]([SubResource("Resource_0wf37"), SubResource("Resource_bduid")])
