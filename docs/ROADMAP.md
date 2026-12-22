@@ -175,7 +175,7 @@ Ngày 2026-12-15 bạn trả lời "ok hết" nhưng chưa đọc tài liệu. N
 6. Autoload `Game` (chuyển màn hình). `DB`, `Events`, `Audio` tạo ở phase đầu tiên dùng tới chúng (2, 5, 8): tạo rỗng bây giờ thì sau này cũng phải sửa lại chữ ký hàm.
 7. `main.tscn` gồm ScreenHost + Fade; màn Title tạm với nút "Bắt đầu" dẫn sang màn Home tạm.
 8. `tests/run_tests.gd` + `tests/test_smoke.gd`.
-9. Cài Aseprite Wizard từ AssetLib; nhập thử một sprite.
+9. Cài Aseprite Wizard từ AssetLib; nhập thử một sprite. *Cần Aseprite (trả phí ~20 USD). Chưa có thì dời bước này sang Phase 8, lúc quyết định công cụ vẽ.*
 10. Tải export template; xuất bản Windows; chạy thử trên máy bạn.
 
 ④ **File:**
