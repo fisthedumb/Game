@@ -122,6 +122,8 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 - Biết rõ tình trạng giấy phép art.
 - Môi trường kiểm thử đã được cho phép, hoặc đã thống nhất cách khác.
 
+**Trạng thái (2026-12-22): ✅ Phase 0 xong.** Còn 2 việc đã có hạn: D6 (cơ chế Warrior) quyết trước Phase 4; D9 (chuyển repo sang riêng tư) làm trước Phase 8.
+
 **Bảng quyết định Phase 0** (giá trị mặc định là đề xuất của mình — bạn đổi được):
 
 | # | Quyết định | Mặc định | Trạng thái |
