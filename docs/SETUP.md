@@ -40,6 +40,7 @@ git config --global user.email "email-github-cua-ban@example.com"
 3. Mở `Godot_v4.8-stable_win64.exe`. Nếu Windows hiện cảnh báo SmartScreen: **More info → Run anyway**.
 4. Trong Project Manager chọn **Import**, tìm tới `C:\Projects\Game\game\project.godot`, nhấn Import (hoặc Import & Edit).
    - Chọn file trong thư mục con `game`, không phải thư mục gốc `Game`.
+   - Không thấy thư mục `game` (chỉ thấy `art`, `tools`, các file zip Tiny RPG…) nghĩa là bạn đang mở thư mục tài nguyên của bạn, không phải repo. Làm phần B trước, rồi gõ thẳng đường dẫn repo vào ô **Path**, ví dụ `C:/Projects/Game/game`, nhấn Enter. Đừng chọn file `.zip`: Godot sẽ tưởng đó là một project nén.
    - Lần đầu, Godot chạy thanh tiến trình import vài giây.
 5. Nhấn **F5** (hoặc nút ▶ góc trên bên phải).
 
