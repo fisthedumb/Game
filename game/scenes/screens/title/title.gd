@@ -9,5 +9,9 @@ func _on_start_pressed() -> void:
 	Game.goto(&"home")
 
 
+func _on_settings_pressed() -> void:
+	Game.goto(&"settings")
+
+
 func _on_quit_pressed() -> void:
 	get_tree().quit()
