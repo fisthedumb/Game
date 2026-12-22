@@ -4,3 +4,5 @@
 # Sinh bởi prototype/web/tools/remaster.py từ gói nhân vật của bạn: không đưa lên repo công khai (giấy phép gói gốc chưa xác minh)
 remaster/
 __pycache__/
+# File nén (gói Tiny RPG, PVFX...) nằm cạnh repo trên máy người dùng: không đưa lên repo công khai
+*.zip
