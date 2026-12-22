@@ -97,7 +97,7 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 3. Kiểm tra giấy phép gói Tiny RPG trên trang bạn đã tải về: có cho dùng thương mại không, có cấm đăng file gốc công khai không.
 4. Chọn repo công khai hay riêng tư.
 5. Ghi lại cấu hình máy bạn: Windows mấy, card đồ họa gì. Renderer Compatibility cần OpenGL 3.3 — gần như mọi máy từ 2012 trở đi đều có.
-6. ✅ Cho phép mình tải và chạy Godot không giao diện trong môi trường làm việc (đã cho phép 2026-12-15, Godot 4.7.2 chạy được).
+6. ✅ Cho phép mình tải và chạy Godot không giao diện trong môi trường làm việc (đã cho phép 2026-12-15; dùng Godot 4.8 từ 2026-12-22).
 
 ④ **File:** `docs/*.md` (đã có). Quyết định được ghi thẳng vào bảng dưới.
 
@@ -126,16 +126,16 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 
 | # | Quyết định | Mặc định | Trạng thái |
 |---|---|---|---|
-| D1 | Engine | Godot 4.7, bản Standard, GDScript, renderer Compatibility | ⏸ Tạm chốt — chờ bạn đọc lại |
-| D2 | Tên game tạm | Lời Thề Tiền Tuyến | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D1 | Engine | Godot 4.8, bản Standard, GDScript, renderer Compatibility | ✅ Đã chốt 2026-12-22 (bạn dùng 4.8) |
+| D2 | Tên game tạm | Lời Thề Tiền Tuyến | ✅ Tên tạm — đổi lúc nào cũng được (sửa `project.godot`, `export_presets.cfg`, màn Title) |
 | D3 | Số người trong đội | 6 (tiền tuyến tối đa 3, hàng sau 3 — như prototype); địch 1–6 mỗi đợt | ✅ Đã chốt 2026-12-22 |
-| D4 | Cách mở hero | Không gacha; thưởng khi qua màn (MVP), mảnh hồn (sau) | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D4 | Cách mở hero | MVP: thưởng khi qua màn. Bản 1.0: triệu hồi (gacha) + cửa hàng hero, chỉ bằng tiền kiếm trong game, offline | ✅ Đã chốt 2026-12-22 |
 | D5 | Hành động mới | Thêm Phòng thủ, Vật phẩm (tối đa 3 lần/trận), Choáng, Né, Kháng hiệu ứng | ✅ Đồng ý, thêm theo lịch: Phòng thủ (Phase 3), Choáng/Né/Kháng (Phase 4), Vật phẩm (Phase 6) |
 | D6 | Cơ chế riêng của Warrior | Chưa chọn; ứng viên: "Chặn Đòn" (đỡ 60% đòn Assassin vào hàng sau, phản công 50%, 1 lần/vòng) | ⏳ Để sau — quyết trước Phase 4 |
-| D7 | Phạm vi MVP | 6 hero, 10 màn, 1 Boss, 1 hồ sơ lưu, bản Windows | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D7 | Phạm vi MVP | 6 hero, 10 màn, 1 Boss, 1 hồ sơ lưu, bản Windows | ✅ Đã chốt cho hiện tại |
 | D8 | Nguồn art | Tiny RPG (đã mua) + PVFX (CC0) + hình AI dọn lại + tự vẽ | ✅ Theo bạn: Tiny RPG cho phép thương mại (đã mua). Nên lưu lại trang giấy phép / hóa đơn |
 | D9 | Repo | Gói đã mua thường cho dùng trong game nhưng **không** cho đăng file gốc công khai → muốn đưa Tiny RPG vào repo thì chuyển repo sang riêng tư | ⏳ Chờ bạn chuyển repo sang riêng tư (trước Phase 8) |
-| D10 | Bản prototype web | Chuyển vào `prototype/web/` làm tham chiếu luật; chế độ PvP 2 người giữ làm công cụ thử cân bằng | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D10 | Bản prototype web | Chuyển vào `prototype/web/` làm tham chiếu luật; chế độ PvP 2 người giữ làm công cụ thử cân bằng | ✅ Đã chốt 2026-12-22 |
 | D11 | Thời gian mỗi tuần | Không cố định → ước lượng tính bằng giờ làm | ✅ Đã chốt 2026-12-22 |
 | D12 | Ai làm art, ngân sách | Có sẵn model tham khảo; dùng đồ miễn phí, tự vẽ, cho AI vẽ và nghĩ thiết kế | ✅ Đã chốt 2026-12-22 (quy trình dọn hình AI: TECH §4) |
 | D13 | Phát hành miễn phí hay bán | Chưa quyết; mục tiêu là kiếm tiền dễ nhất → mọi tài nguyên phải cho phép dùng thương mại để giữ lựa chọn bán | ✅ Đã chốt quy tắc; chọn kênh bán ở Phase 11–12 |
@@ -161,7 +161,7 @@ Ngày 2026-12-15 bạn trả lời "ok hết" nhưng chưa đọc tài liệu. N
 - Git: commit, push, branch.
 
 ③ **Việc:**
-1. Cài Godot 4.7.x bản Standard, Git hoặc GitHub Desktop, Aseprite (tùy chọn: VS Code + godot-tools).
+1. Cài Godot 4.8 bản Standard, Git hoặc GitHub Desktop, Aseprite (tùy chọn: VS Code + godot-tools).
 2. Chuyển bản web hiện tại vào `prototype/web/`.
 3. Tạo project trong `game/`: renderer Compatibility, bật tùy chọn Version Control = Git.
 4. Project Settings:
@@ -189,7 +189,7 @@ Ngày 2026-12-15 bạn trả lời "ok hết" nhưng chưa đọc tài liệu. N
 
 ⑦ **Code mẫu:**
 ```gdscript
-# tests/run_tests.gd — đã chạy thử trên Godot 4.7.2
+# tests/run_tests.gd — đã chạy thử trên Godot 4.7.2 và 4.8
 # Lần đầu, hoặc sau khi thêm class_name mới:  godot --headless --path game --import
 # Chạy test:                                   godot --headless --path game -s res://tests/run_tests.gd
 extends SceneTree
@@ -232,7 +232,7 @@ func check(ok: bool, what: String) -> void:
 ⑩ **DoD:** cả bốn mục test qua; commit lên GitHub; bạn tự tạo được một scene có một nút và một script.
 
 **Trạng thái (2026-12-15):**
-- ✅ Phần của Claude, đã kiểm thử trên Godot 4.7.2:
+- ✅ Phần của Claude, đã kiểm thử trên Godot 4.7.2, chạy lại trên 4.8 (2026-12-22):
   - Bước 2–8: project, màn Title/Home, bộ chạy test (12 kiểm tra; đã cố ý làm hỏng để thấy test bắt được lỗi).
   - Chạy thật có đồ họa: hiện dần khi mở; bấm hai lần chỉ chuyển một lần; lớp phủ chặn chuột trong lúc chuyển.
   - Preset Windows hợp lệ: đóng gói `.pck` và chạy được.
@@ -687,7 +687,7 @@ func migrate(d: Dictionary) -> Dictionary:
 
 ③ **Việc:**
 1. Thêm hero, quái, chương 2–3.
-2. Cửa hàng, cường hóa, mảnh hồn, nâng chiêu, phần thưởng theo sao.
+2. Cửa hàng, cường hóa, triệu hồi (gacha) và cửa hàng hero, mảnh hồn, nâng chiêu, phần thưởng theo sao.
 3. Chạy mô phỏng mỗi khi đổi số.
 4. Thêm hiệu ứng cảm giác cho từng chiêu.
 5. Dịch sang tiếng Anh: CSV và `TranslationServer`.
@@ -753,7 +753,7 @@ func migrate(d: Dictionary) -> Dictionary:
 
 | Tính năng | Vì sao dễ làm dự án phình to | Khi nào xem lại |
 |---|---|---|
-| Gacha, tiền nạp | Cần kinh tế cực kỳ cẩn thận và có máy chủ | Không có trong kế hoạch |
+| Mua bằng tiền thật (tiền nạp, gacha trả tiền) | Cần cửa hàng như Steam và máy chủ xác thực, vì file lưu offline sửa được; gacha trả tiền bị cấm hoặc bị ràng buộc ở một số nước | Sau 1.0, nếu muốn. Gacha bằng tiền trong game đã có ở 1.0 |
 | Online, PvP qua mạng | Cần máy chủ, chống gian lận, đồng bộ | Sau 1.0 (lõi đã tất định, nên có làm thì đồng bộ được) |
 | Bản đồ thế giới đi lại tự do | Cần thêm cả một chế độ chơi | v2 |
 | Trang bị có chỉ số ngẫu nhiên | Bùng nổ việc cân bằng và giao diện | v2 |

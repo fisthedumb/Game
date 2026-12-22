@@ -77,7 +77,7 @@ flowchart LR
 | Mở chiêu theo cấp | Lên cấp | Cấp 1: đánh thường + chiêu; cấp 5: Tuyệt kỹ | MVP |
 | Trang bị | Rơi từ màn, mua ở cửa hàng | 3 ô: Vũ khí, Giáp, Phụ kiện (phụ kiện có thể là đồ đột biến) | MVP |
 | Cường hóa trang bị +1…+5 | Vàng + Đá cường hóa | +8% chỉ số của món đồ mỗi bậc | Secondary |
-| Chiêu mộ hero | Thưởng lần đầu qua màn (MVP); gom mảnh hồn (sau) | Thêm hero vào bộ sưu tập | MVP / Secondary |
+| Chiêu mộ hero | Thưởng lần đầu qua màn (MVP); triệu hồi (gacha), cửa hàng hero, gom mảnh hồn (bản 1.0) | Thêm hero vào bộ sưu tập | MVP / Secondary |
 | Nâng cấp chiêu | Vàng + sách chiêu | +10% hệ số chiêu mỗi bậc | Secondary |
 | Thức tỉnh / sao | Mảnh hồn trùng | Mở nội tại thứ 2 | Advanced |
 
@@ -86,7 +86,14 @@ flowchart LR
 - **Mở nội dung:**
   - Màn `n+1` mở khi qua màn `n`; chương mới mở khi hạ Boss chương trước.
   - Tính năng cũng mở dần, đồng thời làm luôn phần hướng dẫn: Túi đồ mở sau màn 1-2, Trang bị sau 1-3, Nhiệm vụ sau 1-5.
-- **Không gacha.** Bản 1 không có quay thưởng ngẫu nhiên. Hero mở theo cách cố định để người chơi biết trước phải làm gì.
+- **Triệu hồi (gacha) bằng tiền trong game — bản 1.0** (bạn chọn ngày 2026-12-22). Chỉ dùng tiền kiếm được khi chơi, không dùng tiền thật; chạy offline.
+  - Dùng **Ngọc Triệu Hồi**, kiếm từ màn, nhiệm vụ và sao.
+  - Hiện rõ tỉ lệ ra từng hero.
+  - Có **bảo hiểm**: sau một số lượt quay mà chưa ra hero hiếm thì lượt kế tiếp chắc chắn ra.
+  - Trùng hero thì đổi thành mảnh hồn.
+  - Bộ sinh số ngẫu nhiên của triệu hồi lưu trong file lưu, nên tải lại game không quay lại được kết quả khác.
+  - **Cửa hàng hero** bán mảnh hồn, cho ai muốn chắc chắn có đúng hero mình cần.
+  - MVP chưa có triệu hồi: 6 hero mở khi qua màn.
 
 ## 5. Đường cong độ khó (Difficulty Curve)
 
@@ -137,9 +144,10 @@ flowchart LR
 | **Vật phẩm tiêu hao** (bình máu, bình mana, thuốc giải) | Rơi đồ, cửa hàng | Dùng trong trận, tối đa 3 lần mỗi trận | MVP |
 | **Trang bị** | Rơi đồ, thưởng lần đầu, cửa hàng | Mặc, bán | MVP |
 | **Đá cường hóa** | Rơi đồ | Cường hóa | Secondary |
-| **Mảnh hồn** (riêng từng hero) | Màn chỉ định, nhiệm vụ | Đủ 30 mảnh thì chiêu mộ | Secondary |
+| **Mảnh hồn** (riêng từng hero) | Màn chỉ định, nhiệm vụ, triệu hồi trùng, cửa hàng hero | Đủ 30 mảnh thì chiêu mộ | Secondary |
+| **Ngọc Triệu Hồi** | Thưởng màn, nhiệm vụ, phần thưởng theo sao | Triệu hồi (gacha) | Secondary |
 
-- Không có tiền nạp, không mua bằng tiền thật, không có năng lượng.
+- Bản đầu không có tiền nạp, không mua bằng tiền thật, không có năng lượng. Muốn thêm tiền thật thì làm sau bản 1.0 (xem ROADMAP §5).
 - Giá bán = 40% giá mua, để người chơi không mua đi bán lại kiếm lời.
 - Nhịp mục tiêu: cứ khoảng 2 màn, người chơi đủ tiền cho một nâng cấp đáng kể. Sẽ kiểm bằng bảng tính ở Phase 7.
 - Túi đồ:
@@ -360,7 +368,7 @@ Cơ chế này khiến Warrior là lựa chọn hàng đầu khi gặp đội s�
 | Tầng | Tính năng |
 |---|---|
 | **Core (MVP)** | Menu chính; Home; chọn màn (1 chương, 10 màn); đội hình 6 ô với tiền tuyến tự xếp; trận đấu đủ hành động, hiệu ứng, nhiều đợt địch, Boss 2 giai đoạn, AI; màn hình kết quả có thưởng; cấp và EXP; túi đồ + trang bị 3 ô + vật phẩm dùng trong trận; bộ sưu tập + chi tiết hero; mở hero khi qua màn; lưu tự động 1 hồ sơ (có phiên bản file); cài đặt (âm lượng, tốc độ trận, toàn màn hình); nhạc + ~25 SFX; nhiệm vụ cơ bản (5–8 nhiệm vụ); bản build Windows |
-| **Secondary** | Cửa hàng; cường hóa trang bị; mảnh hồn và chiêu mộ; nâng chiêu; phần thưởng theo sao; tự đánh và tốc độ 2×; hướng dẫn chơi theo ngữ cảnh; 3 ô lưu; tiếng Anh; chương 2–3 |
+| **Secondary** | Cửa hàng; cường hóa trang bị; triệu hồi (gacha bằng tiền trong game), cửa hàng hero, mảnh hồn; nâng chiêu; phần thưởng theo sao; tự đánh và tốc độ 2×; hướng dẫn chơi theo ngữ cảnh; 3 ô lưu; tiếng Anh; chương 2–3 |
 | **Advanced** | Chế độ khó / tháp vô tận; thức tỉnh hero; cộng hưởng class; trang bị có chỉ số ngẫu nhiên; cốt truyện có đối thoại; thành tựu Steam; tay cầm; bản Mac/Linux |
 
 **MVP** = một lát cắt chơi được trọn vẹn từ đầu tới cuối: 6 hero (6 class hiện có), 8–10 loại quái, 1 Boss, 10 màn, khoảng 1–2 giờ chơi. Đủ để biết game có vui không trước khi đổ công làm nội dung.

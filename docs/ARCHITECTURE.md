@@ -218,6 +218,7 @@ Mỗi hệ thống ghi đủ: **Nhiệm vụ · Phụ thuộc · Thành phần �
   - `Progression`: `exp_to_next(level)`, `add_exp(hero_state, n) -> levels_gained`, kiểm tra mở chiêu, kiểm tra mở màn.
   - `Rewards.roll(stage, stars, rng) -> RewardBundle` gồm vàng, EXP, vật phẩm rơi, thưởng lần đầu, hero được mở.
   - `Rewards.apply(profile, bundle)`.
+  - Bản 1.0: `Summon.pull(profile, banner_id) -> Array[StringName]`. `BannerData` gồm danh sách hero, tỉ lệ và mốc bảo hiểm. RNG lưu trong `profile`, nên tải lại game không đổi được kết quả.
 - **Vào/Ra:** `BattleResult` + `StageData` → `RewardBundle` → hồ sơ được cập nhật, sự kiện lên cấp.
 - **Tránh:** công thức nằm rải rác (đặt mọi hằng số kinh tế trong `content/rules.tres`); lên cấp chạy trong UI; vật phẩm rơi dùng RNG không có seed (không test được).
 
@@ -283,7 +284,7 @@ Mỗi hệ thống ghi đủ: **Nhiệm vụ · Phụ thuộc · Thành phần �
 - **Thành phần:**
   - `DB` autoload quét từng thư mục `content/heroes/`, `content/skills/`… bằng **`ResourceLoader.list_directory()`**, nạp từng file và dựng các bảng tra `{id: def}`.
   - Thêm nội dung chỉ cần thả file `.tres` vào đúng thư mục. Không có file danh sách nào phải cập nhật tay.
-- **Vì sao `list_directory` mà không phải `DirAccess.get_files_at`:** đã chạy thử trên Godot 4.7.2 với bản đóng gói `.pck` (giống bản phát hành).
+- **Vì sao `list_directory` mà không phải `DirAccess.get_files_at`:** đã chạy thử trên Godot 4.7.2 và 4.8 với bản đóng gói `.pck` (giống bản phát hành).
   - `DirAccess.get_files_at` trả về `knight.tres.remap`.
   - `ResourceLoader.list_directory` trả về đúng `knight.tres` và nạp được.
 - **Kiểm tra lúc khởi động (và trong test):** id không trùng; mọi tham chiếu tồn tại; chiêu nào cũng có ít nhất một effect; màn nào cũng có ít nhất một đợt địch; hệ số không âm.

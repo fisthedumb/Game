@@ -1,7 +1,7 @@
 # Bộ công nghệ (Tech Stack) — chốt ở Phase 0
 
 > Đã kiểm tra ngày 2026-12-10.
-> - Godot 4.7.2 là bản ổn định mới nhất; 4.8 còn ở bản thử nghiệm (beta). Ngày 2026-12-15 đã chạy thật Godot 4.7.2 không giao diện trong môi trường làm việc: bộ chạy test, đọc JSON, Resource có kiểu, đóng gói `.pck`.
+> - Godot 4.8 (bản ổn định) là bản dự án dùng — bạn chọn ngày 2026-12-22. Toàn bộ kiểm thử Phase 1 đã chạy lại trên 4.8: bộ chạy test, luồng màn hình có đồ họa, đóng gói `.pck`, `ResourceLoader.list_directory`.
 > - Unity Personal miễn phí khi doanh thu cộng vốn huy động dưới 200 000 USD/năm.
 > - Gặp con số nào lệch với trang chính thức thì tin trang chính thức và sửa lại file này.
 
@@ -9,7 +9,7 @@
 
 | Việc | Công cụ | Dùng từ phase | Chi phí |
 |---|---|---|---|
-| Engine | **Godot 4.7.x, bản Standard** (không phải bản .NET), renderer **Compatibility** | 1 | Miễn phí, giấy phép MIT |
+| Engine | **Godot 4.8, bản Standard** (không phải bản .NET), renderer **Compatibility** | 1 | Miễn phí, giấy phép MIT |
 | Ngôn ngữ | **GDScript, luôn ghi kiểu dữ liệu** | 1 | — |
 | Dữ liệu game | **Resource `.tres`** — tương đương ScriptableObject của Unity | 2 | — |
 | File lưu | JSON trong `user://` | 5 (cơ bản), 10 (hoàn thiện) | — |
@@ -47,7 +47,7 @@ Không cần Blender. Game thuần 2D. Chỉ thêm Blender khi thật sự cần
 | Dung lượng editor | Nhỏ (một file chạy) | Vài GB | Vừa | Vừa | — |
 | **Mình chạy và kiểm thử được trong môi trường làm việc** | **Có**: chạy không cần giao diện (cần bạn cho phép tải file chạy) | Không: mạng chặn tải .NET, editor cần giao diện và tài khoản | Không | Không | Có |
 
-### Lựa chọn chính thức: Godot 4.7, bản Standard, ngôn ngữ GDScript, renderer Compatibility
+### Lựa chọn chính thức: Godot 4.8, bản Standard, ngôn ngữ GDScript, renderer Compatibility
 
 Lý do, theo thứ tự quan trọng:
 

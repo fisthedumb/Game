@@ -1,18 +1,18 @@
 # Lời Thề Tiền Tuyến
 
-RPG chiến thuật theo lượt, pixel art 2D, làm bằng **Godot 4.7**.
+RPG chiến thuật theo lượt, pixel art 2D, làm bằng **Godot 4.8**.
 
 Thiết kế: [GDD](docs/GDD.md) · [Tech Stack](docs/TECH.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md). Đang ở **Phase 1**.
 
 ## Chạy game
 
-1. Cài [Godot 4.7.x](https://godotengine.org/download), bản **Standard** (không phải .NET).
+1. Cài [Godot 4.8](https://godotengine.org/download), bản **Standard** (không phải .NET).
 2. Trong Project Manager chọn **Import**, rồi chọn file `game/project.godot`.
 3. Nhấn **F5**.
 
 ## Chạy test
 
-Lệnh chạy từ thư mục gốc repo. Trên Windows, thay `godot` bằng đường dẫn tới file `Godot_v4.7.x-stable_win64_console.exe`.
+Lệnh chạy từ thư mục gốc repo. Trên Windows, thay `godot` bằng đường dẫn tới file `Godot_v4.8-stable_win64_console.exe`.
 
 Lần đầu, hoặc sau khi thêm `class_name` mới, cần import trước:
 
