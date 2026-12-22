@@ -30,7 +30,7 @@ Thiết kế: `docs/GDD.md`, `docs/TECH.md`, `docs/ARCHITECTURE.md`, `docs/ROADM
 
 ## Trạng thái (2026-12-22)
 - **Phase 0:** xong. Còn D6 (cơ chế Warrior) phải quyết trước Phase 4, D9 (chuyển repo sang riêng tư) làm trước Phase 8.
-- **Phase 1:** phần của Claude đã xong và đã kiểm thử. **Đang chờ người dùng** làm các phần C–F trong `docs/SETUP.md`: chạy F5, chạy test, xuất `.exe`, làm bài màn Cài đặt (làm xong thì test ra `15 kiểm tra · OK`). Khi người dùng push, phải `git pull` trước rồi review bài.
+- **Phase 1:** phần của Claude đã xong và đã kiểm thử. Người dùng đã xong C, D, E (2026-12-22: F5 chạy, test `12 kiểm tra · OK`, `.exe` chạy; repo trên máy họ ở `D:\Base\Game`, Godot ở `D:\Base\`). **Đang chờ** phần F — bài màn Cài đặt (làm xong thì test ra `15 kiểm tra · OK`). Khi người dùng push, phải `git pull` trước rồi review bài.
 - **Tiếp theo — Phase 2:** các file định nghĩa Resource trong `src/defs/`, autoload `DB` quét `content/` bằng `list_directory`, chuyển 6 hero từ `prototype/web/data.js` thành `.tres` (có test so từng con số). Người dùng tự tạo hero thứ 7 trong Inspector.
 
 ## Git
