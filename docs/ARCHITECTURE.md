@@ -174,7 +174,7 @@ Mỗi hệ thống ghi đủ: **Nhiệm vụ · Phụ thuộc · Thành phần �
 | `Effect` (Resource gốc) | Có `to` (TARGET/SELF/ALLIES/ENEMIES/ROW/ROW_OTHERS) và hàm `apply(ctx, targets)` |
 | Các lớp con của `Effect` | Mỗi loại một file: `DamageEffect`, `HealEffect`, `ShieldEffect`, `DotEffect`, `BuffEffect`, `CleanseEffect`, `ReviveEffect`, `TauntEffect`, `StealthEffect`, `StunEffect`, `ManaEffect`, `SelfHpEffect` |
 | `EffectContext` | Battle, người dùng chiêu, chiêu, mục tiêu chính, danh sách sự kiện, tổng sát thương đã gây |
-| Nội tại (Phase 4) | `PassiveData` = sự kiện kích hoạt (`on_battle_start`, `on_turn_start`, `on_hit_taken`, `on_ally_back_hit`, `on_kill`) + `effects`. Cơ chế "Chặn Đòn" của Warrior là một nội tại `on_ally_back_hit` |
+| Nội tại (Phase 4) | `PassiveData` = sự kiện kích hoạt (`on_battle_start`, `on_turn_start`, `on_hit_taken`, `on_ally_back_hit`, `on_kill`) + `effects`. Nếu Warrior dùng "Chặn Đòn" thì đó là một nội tại `on_ally_back_hit` (chọn trước Phase 4) |
 
 - **Mở rộng:**
   - Thêm chiêu = tạo `.tres` mới và kéo thả các Effect trong Inspector. Không sửa code.
@@ -364,7 +364,7 @@ func apply(ctx: EffectContext, targets: Array[BattleUnit]) -> void:
 { "version": 1, "saved_at": "2026-12-10T20:00:00",
   "profile": { "gold": 1200,
     "heroes": { "knight": { "level": 7, "exp": 140, "equipment": { "weapon": "iron_mace" } } },
-    "party": ["knight", "crimson", "ranger", "bloodfire", "saintess"],
+    "party": ["knight", "crimson", "twinblade", "ranger", "bloodfire", "saintess"],
     "inventory": { "potion_s": 4, "iron_mace": 0 },
     "stages": { "1-1": { "stars": 3 }, "1-2": { "stars": 1 } },
     "quests": { "q_clear_1_5": { "progress": 0, "claimed": false } } } }

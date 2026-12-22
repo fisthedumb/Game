@@ -5,7 +5,7 @@
 
 ## 0. Tóm tắt một câu
 
-Lời Thề Tiền Tuyến là RPG chiến thuật theo lượt, pixel art 2D. Người chơi thu thập anh hùng thuộc 6 class, xếp đội 5 người theo luật **Tiền Tuyến**, rồi vượt các chương màn chơi kết thúc bằng Boss nhiều giai đoạn.
+Lời Thề Tiền Tuyến là RPG chiến thuật theo lượt, pixel art 2D. Người chơi thu thập anh hùng thuộc 6 class, xếp đội 6 người theo luật **Tiền Tuyến**, rồi vượt các chương màn chơi kết thúc bằng Boss nhiều giai đoạn.
 
 **Điểm riêng của game** — giữ lại từ prototype vì đã chơi thử và thấy hay:
 
@@ -248,7 +248,7 @@ Debuff và khống chế phải qua bước kiểm tra kháng: xác suất trún
 | Mage | Hàng sau | Phép, debuff (phá giáp, suy yếu), đòn đánh cả đội | Địch đông | Healer giải hiệu ứng; máu mỏng |
 | Healer | Hàng sau | Hồi máu, giải hiệu ứng xấu, buff, bơm MP, hồi sinh | Trận dài | Bị dồn sát thương nhanh |
 
-**Cơ chế riêng cho Warrior — đề xuất mặc định "Chặn Đòn".** Khi một Assassin địch đánh vào hàng sau, Warrior đang ở tiền tuyến:
+**Cơ chế riêng cho Warrior — chưa chọn, quyết trước Phase 4** (lúc làm hệ thống nội tại). Một ứng viên là "Chặn Đòn": khi một Assassin địch đánh vào hàng sau, Warrior đang ở tiền tuyến:
 - lao ra đỡ đòn và nhận 60% sát thương thay cho đồng đội;
 - phản công 50% ATK;
 - mỗi vòng dùng được 1 lần.
@@ -359,11 +359,13 @@ Cơ chế này khiến Warrior là lựa chọn hàng đầu khi gặp đội s�
 
 | Tầng | Tính năng |
 |---|---|
-| **Core (MVP)** | Menu chính; Home; chọn màn (1 chương, 10 màn); đội hình 5 ô với tiền tuyến tự xếp; trận đấu đủ hành động, hiệu ứng, nhiều đợt địch, Boss 2 giai đoạn, AI; màn hình kết quả có thưởng; cấp và EXP; túi đồ + trang bị 3 ô + vật phẩm dùng trong trận; bộ sưu tập + chi tiết hero; mở hero khi qua màn; lưu tự động 1 hồ sơ (có phiên bản file); cài đặt (âm lượng, tốc độ trận, toàn màn hình); nhạc + ~25 SFX; nhiệm vụ cơ bản (5–8 nhiệm vụ); bản build Windows |
+| **Core (MVP)** | Menu chính; Home; chọn màn (1 chương, 10 màn); đội hình 6 ô với tiền tuyến tự xếp; trận đấu đủ hành động, hiệu ứng, nhiều đợt địch, Boss 2 giai đoạn, AI; màn hình kết quả có thưởng; cấp và EXP; túi đồ + trang bị 3 ô + vật phẩm dùng trong trận; bộ sưu tập + chi tiết hero; mở hero khi qua màn; lưu tự động 1 hồ sơ (có phiên bản file); cài đặt (âm lượng, tốc độ trận, toàn màn hình); nhạc + ~25 SFX; nhiệm vụ cơ bản (5–8 nhiệm vụ); bản build Windows |
 | **Secondary** | Cửa hàng; cường hóa trang bị; mảnh hồn và chiêu mộ; nâng chiêu; phần thưởng theo sao; tự đánh và tốc độ 2×; hướng dẫn chơi theo ngữ cảnh; 3 ô lưu; tiếng Anh; chương 2–3 |
 | **Advanced** | Chế độ khó / tháp vô tận; thức tỉnh hero; cộng hưởng class; trang bị có chỉ số ngẫu nhiên; cốt truyện có đối thoại; thành tựu Steam; tay cầm; bản Mac/Linux |
 
 **MVP** = một lát cắt chơi được trọn vẹn từ đầu tới cuối: 6 hero (6 class hiện có), 8–10 loại quái, 1 Boss, 10 màn, khoảng 1–2 giờ chơi. Đủ để biết game có vui không trước khi đổ công làm nội dung.
+
+Đội có 6 ô mà MVP có 6 hero, nên tới cuối MVP người chơi mang cả 6 ra trận. Chuyện chọn ai ra trận chỉ bắt đầu khi có thêm hero (bản 1.0), hoặc nếu MVP tăng lên 8 hero.
 
 ## 12. Câu hỏi mở (xác nhận ở Phase 0)
 

@@ -1,6 +1,6 @@
 # Roadmap triển khai
 
-> Mọi ước lượng giả định bạn làm **~10 giờ/tuần**, có mình viết code và kiểm thử cùng.
+> Ước lượng tính bằng **giờ làm** của bạn (có mình viết code và kiểm thử cùng), vì số giờ mỗi tuần của bạn không cố định. Ví dụ: làm 10 giờ/tuần thì 100 giờ ≈ 2,5 tháng.
 
 ## 1. Tính khả thi và phạm vi
 
@@ -13,14 +13,14 @@
 
 | # | Rủi ro | Mức | Cách giảm |
 |---|---|---|---|
-| 1 | **Số lượng art.** Mỗi hero khoảng 8 hoạt ảnh × 6–10 khung; thêm quái, Boss, nền, giao diện | Cao nhất | Giới hạn MVP 6 hero + 8–10 quái; dùng gói có giấy phép thương mại rõ ràng; quái cùng dáng thì đổi bảng màu thành biến thể |
+| 1 | **Số lượng art.** Mỗi hero khoảng 8 hoạt ảnh × 6–10 khung; thêm quái, Boss, nền, giao diện | Cao nhất | Giới hạn MVP 6 hero + 8–10 quái. Nguồn: Tiny RPG (đã mua) + gói CC0 + hình AI đã dọn lại thành pixel art + tự vẽ. Quái cùng dáng thì đổi bảng màu thành biến thể |
 | 2 | **Phạm vi phình to** | Cao | MVP khóa cứng ([GDD §11](GDD.md#11-phân-tầng-tính-năng-và-mvp)); ý tưởng mới ghi vào Backlog, không chen vào phase đang làm |
 | 3 | **Cân bằng** | Vừa | Mô phỏng bằng lõi chạy không giao diện; mọi hằng số nằm trong `rules.tres` |
 | 4 | **Bạn mới học Godot** | Vừa | Học theo từng phase (mục 6); mỗi phase có phần "tự tay làm" |
 
 **Ước lượng thời gian:**
-- **MVP (Phase 0–10):** 5–7 tháng.
-- **Bản 1.0 (Phase 11–12):** thêm 3–5 tháng.
+- **MVP (Phase 0–10):** khoảng 200–300 giờ làm.
+- **Bản 1.0 (Phase 11–12):** thêm khoảng 50–100 giờ, **chưa tính** thời gian vẽ thêm hero và quái cho chương 2–3. Phần đó phụ thuộc tốc độ làm hình.
 
 Đây là game hoàn chỉnh của một người làm vào thời gian rảnh, nên con số này là thực tế. Rút ngắn được bằng cách mua nhiều art hơn.
 
@@ -37,7 +37,7 @@
 | Phát hành | Bản Windows cho người thử | Trang itch.io công khai |
 
 **Các mốc:**
-- **M1 — "Đánh được trong Godot"** (hết Phase 3): một trận 5 đấu 5 chơi bằng chuột, hình tạm.
+- **M1 — "Đánh được trong Godot"** (hết Phase 3): một trận 6 đấu 6 chơi bằng chuột, hình tạm.
 - **M2 — "Đủ vòng lặp, chưa đẹp"** (hết Phase 7): chọn màn → đánh → nhận thưởng → nâng cấp → màn sau.
 - **M3 — MVP** (hết Phase 10): có hình, có tiếng, lưu ổn định, bản build cho 3–5 người chơi thử.
 - **M4 — 1.0** (hết Phase 12).
@@ -83,7 +83,7 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 ---
 
 ### Phase 0 — Phân tích yêu cầu, chốt định hướng và công nghệ
-*~1 tuần*
+*~10 giờ*
 
 ① **Mục tiêu:** mọi quyết định lớn được ghi lại và bạn đồng ý; biết rõ MVP gồm gì và không gồm gì.
 
@@ -128,25 +128,25 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 |---|---|---|---|
 | D1 | Engine | Godot 4.7, bản Standard, GDScript, renderer Compatibility | ⏸ Tạm chốt — chờ bạn đọc lại |
 | D2 | Tên game tạm | Lời Thề Tiền Tuyến | ⏸ Tạm chốt — chờ bạn đọc lại |
-| D3 | Số người trong đội | 5 (tiền tuyến tối đa 3); địch 1–6 mỗi đợt | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D3 | Số người trong đội | 6 (tiền tuyến tối đa 3, hàng sau 3 — như prototype); địch 1–6 mỗi đợt | ✅ Đã chốt 2026-12-22 |
 | D4 | Cách mở hero | Không gacha; thưởng khi qua màn (MVP), mảnh hồn (sau) | ⏸ Tạm chốt — chờ bạn đọc lại |
-| D5 | Hành động mới | Thêm Phòng thủ, Vật phẩm (tối đa 3 lần/trận), Choáng, Né, Kháng hiệu ứng | ⏸ Tạm chốt — chờ bạn đọc lại |
-| D6 | Cơ chế riêng của Warrior | "Chặn Đòn": đỡ 60% đòn Assassin đánh vào hàng sau, phản công 50%, 1 lần mỗi vòng | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D5 | Hành động mới | Thêm Phòng thủ, Vật phẩm (tối đa 3 lần/trận), Choáng, Né, Kháng hiệu ứng | ✅ Đồng ý, thêm theo lịch: Phòng thủ (Phase 3), Choáng/Né/Kháng (Phase 4), Vật phẩm (Phase 6) |
+| D6 | Cơ chế riêng của Warrior | Chưa chọn; ứng viên: "Chặn Đòn" (đỡ 60% đòn Assassin vào hàng sau, phản công 50%, 1 lần/vòng) | ⏳ Để sau — quyết trước Phase 4 |
 | D7 | Phạm vi MVP | 6 hero, 10 màn, 1 Boss, 1 hồ sơ lưu, bản Windows | ⏸ Tạm chốt — chờ bạn đọc lại |
-| D8 | Nguồn art | Tiny RPG (nếu giấy phép cho phép) + PVFX (CC0); còn thiếu thì mua thêm hoặc tự vẽ | ⏳ Chưa kiểm tra giấy phép Tiny RPG (chặn việc đưa art vào repo ở Phase 8, không chặn code) |
-| D9 | Repo | Riêng tư nếu dùng tài nguyên mua; công khai thì chỉ chứa code + tài nguyên CC0 | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D8 | Nguồn art | Tiny RPG (đã mua) + PVFX (CC0) + hình AI dọn lại + tự vẽ | ✅ Theo bạn: Tiny RPG cho phép thương mại (đã mua). Nên lưu lại trang giấy phép / hóa đơn |
+| D9 | Repo | Gói đã mua thường cho dùng trong game nhưng **không** cho đăng file gốc công khai → muốn đưa Tiny RPG vào repo thì chuyển repo sang riêng tư | ⏳ Chờ bạn chuyển repo sang riêng tư (trước Phase 8) |
 | D10 | Bản prototype web | Chuyển vào `prototype/web/` làm tham chiếu luật; chế độ PvP 2 người giữ làm công cụ thử cân bằng | ⏸ Tạm chốt — chờ bạn đọc lại |
-| D11 | Thời gian mỗi tuần | Roadmap giả định ~10 giờ/tuần | ❓ Chưa hỏi |
-| D12 | Ai làm art, ngân sách | Chưa có giả định (đây là rủi ro số 1 về thời gian) | ❓ Chưa hỏi |
-| D13 | Phát hành miễn phí hay bán | Chưa có giả định; quyết định loại giấy phép art cần có | ❓ Chưa hỏi |
-| D14 | Cấu hình máy của bạn | Windows? card đồ họa có OpenGL 3.3? | ❓ Chưa hỏi |
+| D11 | Thời gian mỗi tuần | Không cố định → ước lượng tính bằng giờ làm | ✅ Đã chốt 2026-12-22 |
+| D12 | Ai làm art, ngân sách | Có sẵn model tham khảo; dùng đồ miễn phí, tự vẽ, cho AI vẽ và nghĩ thiết kế | ✅ Đã chốt 2026-12-22 (quy trình dọn hình AI: TECH §4) |
+| D13 | Phát hành miễn phí hay bán | Chưa quyết; mục tiêu là kiếm tiền dễ nhất → mọi tài nguyên phải cho phép dùng thương mại để giữ lựa chọn bán | ✅ Đã chốt quy tắc; chọn kênh bán ở Phase 11–12 |
+| D14 | Cấu hình máy của bạn | Windows 10, Intel Iris Xe (hỗ trợ OpenGL 4.6, đủ cho renderer Compatibility) | ✅ Đã chốt 2026-12-22 |
 
-Ngày 2026-12-15 bạn trả lời "ok hết" nhưng chưa đọc tài liệu. Vì vậy các dòng trên chỉ là **tạm chốt**. Code Phase 1 chỉ phụ thuộc D1 (engine), D2 (tên game) và D10 (chỗ để bản web). Đổi những dòng khác không làm hỏng gì đã làm.
+Ngày 2026-12-15 bạn trả lời "ok hết" nhưng chưa đọc tài liệu. Ngày 2026-12-22 bạn đã trả lời D3, D5, D6, D8, D11–D14. Các dòng còn ghi ⏸ vẫn chỉ là **tạm chốt**. Code Phase 1 chỉ phụ thuộc D1 (engine), D2 (tên game) và D10 (chỗ để bản web). Đổi những dòng khác không làm hỏng gì đã làm.
 
 ---
 
 ### Phase 1 — Môi trường, project và khung kiến trúc
-*~1–2 tuần*
+*~10–20 giờ*
 
 ① **Mục tiêu:**
 - Project Godot mở lên thấy một màn hình tiêu đề, hiển thị đúng điểm ảnh.
@@ -241,7 +241,7 @@ func check(ok: bool, what: String) -> void:
 ---
 
 ### Phase 2 — Nền tảng gameplay và dữ liệu
-*~2 tuần*
+*~20 giờ*
 
 ① **Mục tiêu:**
 - Có đủ lớp Data: các Resource định nghĩa, `DB` quét thư mục `content/` để nạp và kiểm tra dữ liệu.
@@ -288,12 +288,12 @@ func check(ok: bool, what: String) -> void:
 ---
 
 ### Phase 3 — Hoàn thiện hệ thống chiến đấu
-*~3 tuần · mốc M1*
+*~30 giờ · mốc M1*
 
 ① **Mục tiêu:**
 - Chuyển toàn bộ `engine.js` sang `src/core/battle` và `effects`.
 - Có `BattleController`, `BattleView` dùng hình tạm.
-- Đánh trọn một trận 5 đấu 5 bằng chuột.
+- Đánh trọn một trận 6 đấu 6 bằng chuột.
 
 ② **Học:**
 - Máy trạng thái; `await` và signal; Tween.
@@ -340,7 +340,7 @@ func check(ok: bool, what: String) -> void:
 ---
 
 ### Phase 4 — Nhân vật, kỹ năng và AI địch
-*~2–3 tuần*
+*~20–30 giờ*
 
 ① **Mục tiêu:**
 - Thêm nội tại, Choáng, Né, Kháng hiệu ứng, cơ chế Chặn Đòn của Warrior.
@@ -388,17 +388,17 @@ func check(ok: bool, what: String) -> void:
 ---
 
 ### Phase 5 — Bộ sưu tập nhân vật và đội hình
-*~1–2 tuần*
+*~10–20 giờ*
 
 ① **Mục tiêu:**
 - Hồ sơ biết hero nào đã có, hero nào chưa.
-- Có màn Bộ sưu tập, màn Chi tiết hero, màn Đội hình 5 ô (xem trước hàng tiền tuyến bằng chính `Formation`).
+- Có màn Bộ sưu tập, màn Chi tiết hero, màn Đội hình 6 ô (xem trước hàng tiền tuyến bằng chính `Formation`).
 - Có **lưu file bản cơ bản**.
 
 ② **Học:** GridContainer, kéo-thả trong Control (`_get_drag_data` / `_drop_data`), [Saving games](https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html).
 
 ③ **Việc:**
-1. Các hàm của `Party`: đặt hero vào ô, đổi chỗ, kiểm tra hợp lệ (1–5 người, không trùng, phải là hero đã có).
+1. Các hàm của `Party`: đặt hero vào ô, đổi chỗ, kiểm tra hợp lệ (1–6 người, không trùng, phải là hero đã có).
 2. Màn Bộ sưu tập: hero chưa có hiện bóng đen.
 3. Màn Chi tiết: chỉ số cuối cùng, chiêu, cấp.
 4. Màn Đội hình: kéo-thả; nhìn thấy ngay ai lên tiền tuyến.
@@ -424,7 +424,7 @@ func check(ok: bool, what: String) -> void:
 - Giao diện không vẽ lại sau khi đổi.
 
 ⑨ **Test:**
-- Đội 0 người hoặc 6 người bị từ chối.
+- Đội 0 người hoặc 7 người bị từ chối.
 - Lưu → tải → đội hình y nguyên.
 - Xem trước hàng ở màn Đội hình khớp với hàng trong trận.
 
@@ -433,7 +433,7 @@ func check(ok: bool, what: String) -> void:
 ---
 
 ### Phase 6 — Túi đồ, trang bị và lên cấp
-*~2 tuần*
+*~20 giờ*
 
 ① **Mục tiêu:**
 - Có `ItemData` và túi đồ.
@@ -480,7 +480,7 @@ func check(ok: bool, what: String) -> void:
 ---
 
 ### Phase 7 — Màn chơi, nhiệm vụ và kinh tế
-*~2 tuần · mốc M2*
+*~20 giờ · mốc M2*
 
 ① **Mục tiêu:**
 - 10 màn của chương 1 (đủ dữ liệu, hình tạm).
@@ -529,7 +529,7 @@ func check(ok: bool, what: String) -> void:
 ---
 
 ### Phase 8 — Art, hoạt ảnh, VFX và âm thanh
-*~3–6 tuần, làm song song từ Phase 1*
+*~30–60 giờ, làm song song từ Phase 1*
 
 ① **Mục tiêu:** thay toàn bộ hình tạm bằng art thật; có cảm giác đòn đánh; có nhạc và SFX.
 
@@ -580,7 +580,7 @@ func check(ok: bool, what: String) -> void:
 ---
 
 ### Phase 9 — Hoàn thiện UI/UX và ghép toàn bộ hệ thống
-*~2–3 tuần*
+*~20–30 giờ*
 
 ① **Mục tiêu:** đủ 15 màn hình theo [GDD §2](GDD.md#2-luồng-màn-hình-game-flow) với Theme thống nhất, phím tắt, tooltip, hiệu ứng chuyển màn hình, Cài đặt hoạt động thật, gợi ý hướng dẫn.
 
@@ -622,7 +622,7 @@ func check(ok: bool, what: String) -> void:
 ---
 
 ### Phase 10 — Lưu/tải hoàn chỉnh, kiểm thử và tối ưu
-*~2 tuần · mốc M3 (MVP)*
+*~20 giờ · mốc M3 (MVP)*
 
 ① **Mục tiêu:**
 - File lưu có migration, bản sao dự phòng, xử lý được file hỏng.
@@ -679,7 +679,7 @@ func migrate(d: Dictionary) -> Dictionary:
 ---
 
 ### Phase 11 — Sản xuất nội dung, cân bằng và đánh bóng
-*~4–8 tuần*
+*~40–80 giờ*
 
 ① **Mục tiêu:** hoàn thiện nội dung bản 1.0 và các tính năng Secondary; game cân bằng; cảm giác chơi trau chuốt.
 
@@ -713,7 +713,7 @@ func migrate(d: Dictionary) -> Dictionary:
 ---
 
 ### Phase 12 — Build, phát hành và bảo trì
-*~1–2 tuần, sau đó duy trì liên tục*
+*~10–20 giờ, sau đó duy trì liên tục*
 
 ① **Mục tiêu:** bản Windows phát hành được, có trang itch.io, có quy trình vá lỗi.
 

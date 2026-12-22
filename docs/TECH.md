@@ -105,6 +105,7 @@ Nếu đổi, phần thiết kế ([GDD](GDD.md), [ARCHITECTURE](ARCHITECTURE.md
 
 | Việc | Công cụ | Quy trình |
 |---|---|---|
+| Hình do AI tạo | Công cụ vẽ AI → Aseprite | Chỉ dùng làm phác thảo hoặc hình gốc, rồi **dọn lại thành pixel art thật** trong Aseprite: lưới điểm ảnh đều, đúng bảng màu chung, không viền mờ khử răng cưa, các khung hoạt ảnh khớp nhau. Đọc điều khoản thương mại của công cụ AI. Steam yêu cầu khai báo nội dung do AI tạo |
 | Vẽ nhân vật, hoạt ảnh | Aseprite | Mỗi nhân vật một file `.aseprite`; mỗi hoạt ảnh một **tag** (`idle`, `attack`…); lớp `body`, `fx`, `shadow`. Thời gian từng khung đặt ngay trong Aseprite |
 | Đưa vào Godot | Aseprite Wizard | Lưu file trong `game/assets/sprites/...` → Godot tự nhập thành `SpriteFrames` → gắn vào `AnimatedSprite2D`. Plugin chỉ cần lúc làm game; bỏ plugin thì hoạt ảnh đã nhập vẫn chạy |
 | Tấm sprite hiệu ứng | Aseprite, hoặc gói CC0 | Nhập PNG → `AnimatedSprite2D`, hoặc `Sprite2D` có `hframes` |
