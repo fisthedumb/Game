@@ -126,16 +126,22 @@ Phase nào bắt đầu thì mình viết chi tiết hơn cho phase đó.
 
 | # | Quyết định | Mặc định | Trạng thái |
 |---|---|---|---|
-| D1 | Engine | Godot 4.7, bản Standard, GDScript, renderer Compatibility | ✅ Đã chốt 2026-12-15 |
-| D2 | Tên game tạm | Lời Thề Tiền Tuyến | ✅ Đã chốt 2026-12-15 |
-| D3 | Số người trong đội | 5 (tiền tuyến tối đa 3); địch 1–6 mỗi đợt | ✅ Đã chốt 2026-12-15 |
-| D4 | Cách mở hero | Không gacha; thưởng khi qua màn (MVP), mảnh hồn (sau) | ✅ Đã chốt 2026-12-15 |
-| D5 | Hành động mới | Thêm Phòng thủ, Vật phẩm (tối đa 3 lần/trận), Choáng, Né, Kháng hiệu ứng | ✅ Đã chốt 2026-12-15 |
-| D6 | Cơ chế riêng của Warrior | "Chặn Đòn": đỡ 60% đòn Assassin đánh vào hàng sau, phản công 50%, 1 lần mỗi vòng | ✅ Đã chốt 2026-12-15 |
-| D7 | Phạm vi MVP | 6 hero, 10 màn, 1 Boss, 1 hồ sơ lưu, bản Windows | ✅ Đã chốt 2026-12-15 |
-| D8 | Nguồn art | Tiny RPG (nếu giấy phép cho phép) + PVFX (CC0); còn thiếu thì mua thêm hoặc tự vẽ | ✅ Hướng đã chốt · ⏳ còn kiểm tra giấy phép Tiny RPG (chặn việc đưa art vào repo ở Phase 8, không chặn code) |
-| D9 | Repo | Riêng tư nếu dùng tài nguyên mua; công khai thì chỉ chứa code + tài nguyên CC0 | ✅ Đã chốt: repo giữ công khai, chỉ chứa code + CC0; chuyển riêng tư khi cần commit tài nguyên mua |
-| D10 | Bản prototype web | Chuyển vào `prototype/web/` làm tham chiếu luật; chế độ PvP 2 người giữ làm công cụ thử cân bằng | ✅ Đã chốt 2026-12-15 |
+| D1 | Engine | Godot 4.7, bản Standard, GDScript, renderer Compatibility | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D2 | Tên game tạm | Lời Thề Tiền Tuyến | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D3 | Số người trong đội | 5 (tiền tuyến tối đa 3); địch 1–6 mỗi đợt | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D4 | Cách mở hero | Không gacha; thưởng khi qua màn (MVP), mảnh hồn (sau) | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D5 | Hành động mới | Thêm Phòng thủ, Vật phẩm (tối đa 3 lần/trận), Choáng, Né, Kháng hiệu ứng | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D6 | Cơ chế riêng của Warrior | "Chặn Đòn": đỡ 60% đòn Assassin đánh vào hàng sau, phản công 50%, 1 lần mỗi vòng | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D7 | Phạm vi MVP | 6 hero, 10 màn, 1 Boss, 1 hồ sơ lưu, bản Windows | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D8 | Nguồn art | Tiny RPG (nếu giấy phép cho phép) + PVFX (CC0); còn thiếu thì mua thêm hoặc tự vẽ | ⏳ Chưa kiểm tra giấy phép Tiny RPG (chặn việc đưa art vào repo ở Phase 8, không chặn code) |
+| D9 | Repo | Riêng tư nếu dùng tài nguyên mua; công khai thì chỉ chứa code + tài nguyên CC0 | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D10 | Bản prototype web | Chuyển vào `prototype/web/` làm tham chiếu luật; chế độ PvP 2 người giữ làm công cụ thử cân bằng | ⏸ Tạm chốt — chờ bạn đọc lại |
+| D11 | Thời gian mỗi tuần | Roadmap giả định ~10 giờ/tuần | ❓ Chưa hỏi |
+| D12 | Ai làm art, ngân sách | Chưa có giả định (đây là rủi ro số 1 về thời gian) | ❓ Chưa hỏi |
+| D13 | Phát hành miễn phí hay bán | Chưa có giả định; quyết định loại giấy phép art cần có | ❓ Chưa hỏi |
+| D14 | Cấu hình máy của bạn | Windows? card đồ họa có OpenGL 3.3? | ❓ Chưa hỏi |
+
+Ngày 2026-12-15 bạn trả lời "ok hết" nhưng chưa đọc tài liệu. Vì vậy các dòng trên chỉ là **tạm chốt**. Code Phase 1 chỉ phụ thuộc D1 (engine), D2 (tên game) và D10 (chỗ để bản web). Đổi những dòng khác không làm hỏng gì đã làm.
 
 ---
 
